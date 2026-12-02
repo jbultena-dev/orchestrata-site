@@ -6,7 +6,7 @@ Plain HTML and CSS, no build step. Edit the files and push to `main`; Pages rede
 
 | Path | Page |
 |---|---|
-| `index.html` | One-page site: services, sample workflow demo, selected work (FlightLine, Advertiz.ai), FAQ, accessibility statement |
+| `index.html` | One-page site: services, sample agent-team demo, selected work (Advertiz.ai, FlightLine), FAQ, accessibility statement |
 | `404.html` | Not-found page |
 | `icon.svg` | Browser tab icon |
 | `.nojekyll` | Tells Pages to serve the files as they are |
