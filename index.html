@@ -12,7 +12,7 @@ img{max-width:100%}
 [hidden]{display:none!important}
 </style>
 <title>Orchestrata</title>
-<meta name="description" content="Orchestrata is an AI consulting firm. We find where AI earns its keep, design and build the agents and apps that do the work, and help take AI products to market.">
+<meta name="description" content="Orchestrata is an AI consulting and staffing firm. We find where AI earns its keep, build the agents and apps that do the work, and staff your team with the people to run them.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
@@ -342,6 +342,8 @@ main:focus{outline:none}
 /* Software band */
 .band{border:1px solid var(--gold); border-radius:20px; padding:36px; background:linear-gradient(135deg, var(--panel), var(--bg-raised)); display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:28px; align-items:center}
 .band h2{font-family:var(--font-display); font-weight:500; font-size:clamp(28px, 3.6vw, 40px); line-height:1.1; margin-top:8px}
+.band h3{font-family:var(--font-display); font-weight:500; font-size:clamp(24px, 3vw, 34px); line-height:1.15; margin-top:8px}
+.staff-band{margin-top:28px}
 .band p.body{color:var(--muted); font-size:16.5px; margin-top:12px}
 .band ul{list-style:none; display:grid; gap:10px; font-size:15px}
 .band li{display:flex; gap:10px}
@@ -406,6 +408,7 @@ footer a.plain{color:var(--muted); text-underline-offset:3px}
     <nav aria-label="Main">
       <ul class="nav-links">
         <li><a href="#services">Services</a></li>
+        <li><a href="#staffing">Staffing</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#engage">How we engage</a></li>
         <li><a href="#faq">FAQ</a></li>
@@ -418,9 +421,9 @@ footer a.plain{color:var(--muted); text-underline-offset:3px}
 <main id="main" tabindex="-1">
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="wrap">
-      <p class="pill"><b>MBE</b>AI consulting, agents and apps</p>
+      <p class="pill"><b>MBE</b>AI consulting, agents and staffing</p>
       <h1 id="hero-title">Put AI to work <span class="line2">in your business.</span></h1>
-      <p class="lede">Orchestrata is an AI consulting firm. We find where AI earns its keep, design and build the agents and apps that do the work, and help you take them to market. Agents research, sort and draft. Your people make every decision.</p>
+      <p class="lede">Orchestrata is an AI consulting and staffing firm. We find where AI earns its keep, build the agents and apps that do the work, and staff your team with the people to run them. Agents research, sort and draft. Your people make every decision.</p>
       <div class="hero-ctas">
         <a class="btn btn-gold" href="#contact">Book a working session</a>
         <a class="btn btn-ghost" href="#demo">See an agent team work</a>
@@ -525,6 +528,36 @@ footer a.plain{color:var(--muted); text-underline-offset:3px}
           <a class="more" href="#demo">See an agent team work</a>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <section class="section tight" id="staffing" aria-labelledby="staffing-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Staff augmentation</p>
+        <h2 id="staffing-title">The people to build it and run it.</h2>
+        <p>When you need hands as well as a plan, we place vetted technical talent on your team, for a short project or a multi-year contract, through our certified DVBE staffing partner.</p>
+      </div>
+      <ul class="cases">
+        <li class="case"><h3>AI and data engineers</h3><p>Build and tune agents, data pipelines and integrations.</p><span class="who">AI engineers, data engineers, prompt and evaluation specialists</span></li>
+        <li class="case"><h3>Software developers</h3><p>Web, mobile and integration work on your stack.</p><span class="who">Full-stack, iPhone and integration developers</span></li>
+        <li class="case"><h3>Cloud and security</h3><p>Environments, deployments and security hardening.</p><span class="who">Cloud, DevOps and security engineers</span></li>
+        <li class="case"><h3>Project and product</h3><p>Delivery that stays on time, on scope and documented.</p><span class="who">Project managers, product owners, scrum masters</span></li>
+        <li class="case"><h3>Business analysis and testing</h3><p>Requirements, process maps, user testing and accessibility testing.</p><span class="who">Business analysts, QA and accessibility testers</span></li>
+        <li class="case"><h3>Support and operations</h3><p>Help desk, administration and day-two support after launch.</p><span class="who">Help desk, systems administrators</span></li>
+      </ul>
+      <div class="band staff-band">
+        <div>
+          <p class="eyebrow">For California public agencies</p>
+          <h3>Staffing that counts toward your DVBE goal.</h3>
+          <p class="body">State departments have a participation goal of at least 3% for certified Disabled Veteran Business Enterprises. Our staffing partner is a certified DVBE, and Orchestrata is a certified minority business enterprise (MBE).</p>
+        </div>
+        <ul>
+          <li>AI, software, cloud and project roles</li>
+          <li>One partner for AI consulting and staffing</li>
+          <li>Section 508 and WCAG built into every deliverable</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -731,8 +764,10 @@ footer a.plain{color:var(--muted); text-underline-offset:3px}
         <h2 id="faq-title">Questions we hear first.</h2>
       </div>
       <div class="faq">
-        <details><summary>What does Orchestrata do?</summary><p>We’re an AI consulting firm. We help businesses decide where AI fits, design and build the agents and apps that do the work, and help take AI products to market. We run the engagement end to end and leave your team able to operate what we build.</p></details>
-        <details><summary>Who do you work with?</summary><p>Companies of any size that want AI doing real work, not just answering questions. Our first client is Advertiz.ai, and we build our own products too, like FlightLine.</p></details>
+        <details><summary>What does Orchestrata do?</summary><p>We’re an AI consulting and staffing firm. We help organizations decide where AI fits, design and build the agents and apps that do the work, help take AI products to market, and place the technical people to run them. We run the engagement end to end and leave your team able to operate what we build.</p></details>
+        <details><summary>Who do you work with?</summary><p>Companies of any size and public agencies that want AI doing real work, not just answering questions. Our first client is Advertiz.ai, and we build our own products too, like FlightLine.</p></details>
+        <details><summary>Do you provide staff augmentation?</summary><p>Yes. We place vetted AI, software, cloud and project talent on your team through our certified DVBE staffing partner, for a short project or a longer contract.</p></details>
+        <details><summary>Can public agencies work with you?</summary><p>Yes. Orchestrata is a certified minority business enterprise (MBE), and our staffing partner is a certified Disabled Veteran Business Enterprise (DVBE), which helps state departments meet their DVBE participation goal.</p></details>
         <details><summary>Do we have to replace the tools we use?</summary><p>No. We build on top of the tools you already pay for, from your email and calendar to your CRM and point of sale.</p></details>
         <details><summary>Who makes the decisions?</summary><p>Your people. Agents research, sort, check and draft. Anything that sends, buys, approves or changes a record waits for a person, and every action is logged.</p></details>
         <details><summary>Where does our data live?</summary><p>In accounts you own. We set up agents in your cloud and AI accounts, under your access rules, so nothing is locked inside ours.</p></details>
@@ -748,8 +783,8 @@ footer a.plain{color:var(--muted); text-underline-offset:3px}
   <section class="section contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <p class="eyebrow">Get in touch</p>
-      <h2 id="contact-title">Your first AI use case is one conversation away.</h2>
-      <p class="lede">Tell us which process eats the most hours, or which AI idea you want to test. We’ll come back with how we’d measure it and what a pilot would look like.</p>
+      <h2 id="contact-title">Your next AI project or hire is one conversation away.</h2>
+      <p class="lede">Tell us which process eats the most hours, which AI idea you want to test, or which role you need to fill. We’ll come back with how we’d measure it, what a pilot would look like, or who we’d put on your team.</p>
       <div class="mailbox">
         <code id="email">sales@orchestrata.io</code>
         <button class="btn btn-gold" type="button" id="copy">Copy email address</button>
