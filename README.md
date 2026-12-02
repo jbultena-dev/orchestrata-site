@@ -12,7 +12,7 @@ Plain HTML and CSS, no build step. Edit the files and push to `main`; Pages rede
 | `.nojekyll` | Tells Pages to serve the files as they are |
 | `CNAME` | Custom domain for GitHub Pages |
 
-Built to Section 508 / WCAG 2.1 AA: skip link, visible focus, reduced-motion and forced-colors support, light and dark themes.
+Built to Section 508 / WCAG 2.2 AA: skip link, visible focus that the sticky header never hides, 24px minimum targets, a keyboard-friendly small-screen menu, reduced-motion and forced-colors support, light and dark themes. Last reviewed December 2026.
 
 ## Custom domain
 

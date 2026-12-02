@@ -11,14 +11,14 @@ body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
 img{max-width:100%}
 [hidden]{display:none!important}
 </style>
-<title>Orchestrata</title>
+<title>Orchestrata · AI consulting and staffing</title>
 <meta name="description" content="Orchestrata is an AI consulting and staffing firm. We find where AI earns its keep, build the agents and apps that do the work, and staff your team with the people to run them.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: centered hero with a live workflow demo, then left-aligned sections on deep navy (paper in light mode).
-   Accessibility: built to Section 508 / WCAG 2.1 AA. Every text token is checked at 4.5:1 or better on every ground it sits on;
+   Accessibility: built to Section 508 / WCAG 2.2 AA. Every text token is checked at 4.5:1 or better on every ground it sits on;
    control borders and the focus ring at 3:1 or better. */
 :root{
   --bg:#0A0F2C; --bg-raised:#0F1640; --panel:#141C49; --panel-2:#1B2457; --line:#283270; --line-soft:#1E2760; --ctl:#646EA8;
@@ -83,8 +83,16 @@ main:focus{outline:none}
 .btn-ghost:hover{border-color:var(--gold)}
 .nav .btn{min-height:42px; font-size:14px}
 .cta-short{display:none}
-@media (max-width:860px){ .nav-links{display:none} .nav .btn{margin-left:auto} }
-@media (max-width:479px){ .cta-long{display:none} .cta-short{display:inline} }
+.menu-btn{display:none; min-height:42px; padding:0 14px; border:1px solid var(--ctl); border-radius:10px; background:transparent; color:var(--fg); font:inherit; font-size:14px; font-weight:600; cursor:pointer}
+@media (max-width:860px){
+  .main-nav{margin-left:auto}
+  .menu-btn{display:inline-flex; align-items:center}
+  .nav-links{display:none}
+  .nav-links.open{display:grid; gap:2px; position:absolute; left:0; right:0; top:100%; margin:0; padding:8px max(16px, env(safe-area-inset-right,0px)) 14px max(16px, env(safe-area-inset-left,0px)); background:var(--bg); border-bottom:1px solid var(--line)}
+  .nav-links.open a{display:flex; align-items:center; min-height:44px; padding:0 4px; font-size:16px}
+}
+.nav-contact{display:none}
+@media (max-width:479px){ .cta-long{display:none} .cta-short{display:inline} .nav > .wrap > .btn{display:none} .nav-links.open .nav-contact{display:block} }
 
 /* Hero */
 .hero{position:relative; overflow:hidden; padding-block:72px 56px; text-align:center}
@@ -405,13 +413,15 @@ footer a.plain{color:var(--muted); text-underline-offset:3px}
       <svg viewBox="0 0 80 80" aria-hidden="true" focusable="false"><circle cx="40" cy="40" r="32" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="18" y="22" width="38" height="4.5" fill="currentColor"/><rect x="18" y="37.5" width="28" height="4.5" fill="currentColor"/><rect x="18" y="53" width="34" height="4.5" fill="currentColor"/></svg>
       <span>Orchestrata</span>
     </a>
-    <nav aria-label="Main">
-      <ul class="nav-links">
+    <nav class="main-nav" aria-label="Main">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      <ul class="nav-links" id="nav-menu">
         <li><a href="#services">Services</a></li>
         <li><a href="#staffing">Staffing</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#engage">How we engage</a></li>
         <li><a href="#faq">FAQ</a></li>
+        <li class="nav-contact"><a href="#contact">Contact us</a></li>
       </ul>
     </nav>
     <a class="btn btn-gold" href="#contact"><span class="cta-long">Book a working session</span><span class="cta-short">Contact us</span></a>
@@ -431,7 +441,7 @@ footer a.plain{color:var(--muted); text-underline-offset:3px}
       <ul class="assurances" aria-label="Commitments">
         <li>Start with one use case</li>
         <li>Keep the tools you already use</li>
-        <li>Section 508 and WCAG 2.1 AA</li>
+        <li>Section 508 and WCAG 2.2 AA</li>
       </ul>
     </div>
   </section>
@@ -752,7 +762,7 @@ footer a.plain{color:var(--muted); text-underline-offset:3px}
         <li class="place"><b>Your accounts</b><span>Your cloud, your AI accounts and your data, in your company’s name.</span></li>
         <li class="place"><b>Your tools</b><span>Built on the software you already use, not a new system to learn.</span></li>
         <li class="place"><b>Your rules</b><span>Who sees what, what gets logged and what needs a person’s approval.</span></li>
-        <li class="place a11y"><b>Accessible by default</b><span>Every screen and message we build meets Section 508 and WCAG 2.1 AA.</span></li>
+        <li class="place a11y"><b>Accessible by default</b><span>Every screen and message we build meets Section 508 and WCAG 2.2 AA.</span></li>
       </ul>
     </div>
   </section>
@@ -774,7 +784,7 @@ footer a.plain{color:var(--muted); text-underline-offset:3px}
         <details><summary>Which AI models do you use?</summary><p>The ones that fit your data and budget. We work with Anthropic Claude, OpenAI, Google Gemini and open models, and we’re happy to use accounts you already have.</p></details>
         <details><summary>Can you help us sell an AI product?</summary><p>Yes. Go-to-market is part of what we do: positioning, pitch, pricing, partner programs and first customers, backed by 14 years of enterprise software sales.</p></details>
         <details><summary>How do engagements work?</summary><p>We start with a short assessment of one use case or product idea, then a pilot with clear before-and-after measures. Each phase has a fixed scope, so you know the cost before we start.</p></details>
-        <details><summary>Is your work accessible?</summary><p>Yes. We design and test to Section 508 and WCAG 2.1 Level AA, including keyboard use, screen readers, color contrast and plain language. This site is built to the same standard.</p></details>
+        <details><summary>Is your work accessible?</summary><p>Yes. We design and test to Section 508 and WCAG 2.2 Level AA, including keyboard use, screen readers, color contrast and plain language. This site is built to the same standard.</p></details>
         <details><summary>Is Orchestrata a certified business?</summary><p>Yes. Orchestrata.io, Inc. is a California corporation certified as a minority business enterprise (MBE).</p></details>
       </div>
     </div>
@@ -797,7 +807,7 @@ footer a.plain{color:var(--muted); text-underline-offset:3px}
     <div class="wrap a11y-grid">
       <h2 id="a11y-title">Accessibility</h2>
       <div>
-        <p>Orchestrata builds to Section 508 of the Rehabilitation Act and WCAG 2.1 Level AA, and so does this site.</p>
+        <p>Orchestrata builds to Section 508 of the Rehabilitation Act and WCAG 2.2 Level AA, and so does this site.</p>
         <ul class="a11y-list">
           <li>Works with a keyboard alone, with a skip link and a visible focus outline</li>
           <li>Text contrast of 4.5:1 or higher in light and dark mode</li>
@@ -805,8 +815,10 @@ footer a.plain{color:var(--muted); text-underline-offset:3px}
           <li>Reflows to a single column and zooms to 400% without losing content</li>
           <li>Honors reduced-motion settings, with a pause button for moving content</li>
           <li>Supports Windows high contrast mode</li>
+          <li>Keeps the focused item visible, never hidden behind the header</li>
+          <li>Makes buttons and links at least 24 by 24 pixels</li>
         </ul>
-        <p>If anything here is hard to use, email <strong>sales@orchestrata.io</strong> and we’ll provide the information in another format. Last reviewed November 2026.</p>
+        <p>If anything here is hard to use, email <strong>sales@orchestrata.io</strong> and we’ll provide the information in another format. Last reviewed December 2026.</p>
       </div>
     </div>
   </section>
@@ -996,6 +1008,18 @@ footer a.plain{color:var(--muted); text-underline-offset:3px}
     mt.textContent = paused ? "Resume scrolling" : "Pause scrolling";
     mq.classList.toggle("static", paused);
   });
+
+  // Small-screen menu: a disclosure button that controls the nav list.
+  var menuBtn = document.querySelector(".menu-btn"), menu = document.getElementById("nav-menu");
+  function setMenu(open, refocus){
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menu.classList.toggle("open", open);
+    if (!open && refocus) menuBtn.focus();
+  }
+  menuBtn.addEventListener("click", function(){ setMenu(menuBtn.getAttribute("aria-expanded") !== "true"); });
+  menu.addEventListener("click", function(e){ if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && menu.classList.contains("open")) setMenu(false, true); });
+  window.matchMedia("(min-width: 861px)").addEventListener("change", function(m){ if (m.matches) setMenu(false); });
 
   document.getElementById("copy").addEventListener("click", function(){
     var addr = document.getElementById("email").textContent, msg = document.getElementById("copy-msg");
