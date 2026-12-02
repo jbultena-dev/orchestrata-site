@@ -1,6 +1,6 @@
 # orchestrata-site
 
-The Orchestrata website, served by GitHub Pages. It will live at <https://orchestrata.io> once the domain is pointed here.
+The Orchestrata website, served by GitHub Pages. It lives at <https://orchestrata.io>.
 
 Plain HTML and CSS, no build step. Edit the files and push to `main`; Pages redeploys in a minute or two.
 
@@ -10,13 +10,20 @@ Plain HTML and CSS, no build step. Edit the files and push to `main`; Pages rede
 | `404.html` | Not-found page |
 | `icon.svg` | Browser tab icon |
 | `.nojekyll` | Tells Pages to serve the files as they are |
+| `CNAME` | Custom domain for GitHub Pages |
 
 Built to Section 508 / WCAG 2.1 AA: skip link, visible focus, reduced-motion and forced-colors support, light and dark themes.
 
-## Custom domain (not set yet)
+## Custom domain
 
-To serve the site at orchestrata.io:
+`CNAME` points the site at orchestrata.io. DNS lives at GoDaddy:
 
-1. Add a `CNAME` file containing `orchestrata.io`, or set it under Settings → Pages → Custom domain.
-2. In GoDaddy DNS for orchestrata.io, add A records for `@` pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`, and a `CNAME` record for `www` pointing to `jbultena-dev.github.io`.
-3. Once the certificate is issued, turn on Enforce HTTPS.
+| Type | Name | Value |
+|---|---|---|
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| CNAME | www | jbultena-dev.github.io |
+
+Once GitHub issues the certificate, turn on Enforce HTTPS under Settings → Pages.
