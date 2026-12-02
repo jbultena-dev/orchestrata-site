@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/* Base reset the page was originally published with */
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Orchestrata</title>
+<meta name="description" content="Orchestrata is an AI consulting firm. We turn document-heavy operations into AI workflows on the systems you already have, and we design and build AI agents and apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: centered hero with a live workflow demo, then left-aligned sections on deep navy (paper in light mode).
+   Accessibility: built to Section 508 / WCAG 2.1 AA. Every text token is checked at 4.5:1 or better on every ground it sits on;
+   control borders and the focus ring at 3:1 or better. */
+:root{
+  --bg:#0A0F2C; --bg-raised:#0F1640; --panel:#141C49; --panel-2:#1B2457; --line:#283270; --line-soft:#1E2760; --ctl:#646EA8;
+  --fg:#F4F1E8; --muted:#AAB1D1; --soft:#8C94BA;
+  --gold:#FFB627; --gold-ink:#FFC95A; --hl-from:#FFB627; --hl-to:#FFE3A6; --on-gold:#141B47; --focus:#FFB627;
+  --ok:#5ED19A; --ok-bg:#12382F; --flag:#FFC95A; --flag-bg:#3A2D0E; --info:#9DBBFF; --info-bg:#1B2A5E;
+  --glow:rgba(255,182,39,.13); --nav-bg:rgba(10,15,44,.9); --shadow:rgba(0,0,0,.35);
+  --font-display:"Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#FDFCF9; --bg-raised:#F3F4F9; --panel:#FFFFFF; --panel-2:#F5F6FB; --line:#D9DEEB; --line-soft:#E7EAF2; --ctl:#7D839F;
+    --fg:#1E2761; --muted:#4E5266; --soft:#5F6485;
+    --gold:#FFB627; --gold-ink:#8A5A00; --hl-from:#8A5A00; --hl-to:#B87300; --on-gold:#1E2761; --focus:#1E2761;
+    --ok:#1F7A4D; --ok-bg:#E1F2E9; --flag:#8A5A00; --flag-bg:#FFF0CF; --info:#1F5C99; --info-bg:#E4ECF8;
+    --glow:rgba(255,182,39,.16); --nav-bg:rgba(253,252,249,.92); --shadow:rgba(30,39,97,.12);
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#FDFCF9; --bg-raised:#F3F4F9; --panel:#FFFFFF; --panel-2:#F5F6FB; --line:#D9DEEB; --line-soft:#E7EAF2; --ctl:#7D839F;
+  --fg:#1E2761; --muted:#4E5266; --soft:#5F6485;
+  --gold:#FFB627; --gold-ink:#8A5A00; --hl-from:#8A5A00; --hl-to:#B87300; --on-gold:#1E2761; --focus:#1E2761;
+  --ok:#1F7A4D; --ok-bg:#E1F2E9; --flag:#8A5A00; --flag-bg:#FFF0CF; --info:#1F5C99; --info-bg:#E4ECF8;
+  --glow:rgba(255,182,39,.16); --nav-bg:rgba(253,252,249,.92); --shadow:rgba(30,39,97,.12);
+  color-scheme:light;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+body{margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 var(--font-body); -webkit-font-smoothing:antialiased}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--nav-bg)}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{margin:0; text-wrap:balance}
+ul,ol{margin:0; padding:0}
+button{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--focus); outline-offset:3px; border-radius:6px}
+main:focus{outline:none}
+.wrap{max-width:1160px; margin-inline:auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+.sr{position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+/* Skip link (WCAG 2.4.1) */
+.skip{position:fixed; z-index:100; top:calc(env(safe-area-inset-top,0px) + 10px); left:max(16px, env(safe-area-inset-left,0px)); background:var(--gold); color:var(--on-gold); font-weight:700; padding:10px 16px; border-radius:8px; text-decoration:none; transform:translateY(-160%)}
+.skip:focus{transform:none}
+
+/* Nav */
+.nav{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:var(--nav-bg); backdrop-filter:saturate(1.4) blur(10px); -webkit-backdrop-filter:saturate(1.4) blur(10px); border-bottom:1px solid var(--line-soft)}
+.nav .wrap{display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; min-height:64px; padding-block:8px}
+.brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--fg); flex:none}
+.brand svg{width:30px; height:30px; flex:none}
+.brand span{font-family:var(--font-display); font-size:23px; font-weight:500; letter-spacing:-.01em}
+.nav-links{display:flex; gap:24px; margin-left:auto; list-style:none}
+.nav-links a{text-decoration:none; color:var(--muted); font-size:15px; font-weight:500; padding:6px 2px}
+.nav-links a:hover{color:var(--fg); text-decoration:underline; text-underline-offset:4px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 18px; border-radius:10px; font-weight:600; font-size:15px; text-decoration:none; border:1px solid transparent; cursor:pointer; text-align:center}
+.btn-gold{background:var(--gold); color:var(--on-gold)}
+.btn-gold:hover{filter:brightness(1.06)}
+.btn-ghost{background:transparent; color:var(--fg); border-color:var(--ctl)}
+.btn-ghost:hover{border-color:var(--gold)}
+.nav .btn{min-height:42px; font-size:14px}
+.cta-short{display:none}
+@media (max-width:860px){ .nav-links{display:none} .nav .btn{margin-left:auto} }
+@media (max-width:479px){ .cta-long{display:none} .cta-short{display:inline} }
+
+/* Hero */
+.hero{position:relative; overflow:hidden; padding-block:72px 56px; text-align:center}
+.hero::before{content:""; position:absolute; inset:-30% -10% auto; height:620px; background:radial-gradient(closest-side, var(--glow), transparent); pointer-events:none}
+.hero .wrap{position:relative; display:flex; flex-direction:column; align-items:center; gap:22px}
+.pill{display:inline-flex; align-items:center; gap:10px; padding:6px 14px 6px 6px; border:1px solid var(--line); border-radius:999px; background:var(--bg-raised); font-size:14px; color:var(--muted)}
+.pill b{background:var(--gold); color:var(--on-gold); font-weight:700; font-size:12px; letter-spacing:.06em; padding:3px 10px; border-radius:999px}
+.hero h1{font-family:var(--font-display); font-weight:500; font-size:clamp(42px, 7.4vw, 88px); line-height:1.02; letter-spacing:-.025em; max-width:15ch}
+.hero h1 .line2{display:block; background:linear-gradient(92deg, var(--hl-from), var(--hl-to)); -webkit-background-clip:text; background-clip:text; color:transparent; padding-bottom:.06em}
+.hero .lede{font-size:clamp(17px, 2vw, 20px); color:var(--muted); max-width:60ch; line-height:1.55}
+.hero-ctas{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:4px}
+.hero-ctas .btn{min-height:50px; padding:0 22px; font-size:16px}
+.assurances{display:flex; flex-wrap:wrap; justify-content:center; gap:8px 22px; font-size:14px; color:var(--soft); list-style:none}
+.assurances li::before{content:"✓"; content:"✓" / ""; color:var(--ok); margin-right:6px; font-weight:700}
+
+/* Demo */
+.demo{padding-block:8px 72px}
+.demo-tabs{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:16px}
+.tab{border:1px solid var(--ctl); background:var(--bg-raised); color:var(--muted); padding:10px 16px; border-radius:12px; cursor:pointer; font-size:15px; font-weight:600; min-height:44px; text-align:left}
+.tab small{display:block; font-weight:400; font-size:13px; color:var(--soft)}
+.tab[aria-pressed="true"]{background:var(--panel-2); color:var(--fg); border-color:var(--gold); box-shadow:inset 0 -3px 0 var(--gold)}
+.window{border:1px solid var(--line); border-radius:16px; background:var(--panel); box-shadow:0 30px 80px -30px var(--shadow); overflow:hidden; text-align:left}
+.chrome{display:flex; align-items:center; gap:14px; padding:10px 14px; border-bottom:1px solid var(--line-soft); background:var(--bg-raised)}
+.dots{display:flex; gap:6px}
+.dots i{width:10px; height:10px; border-radius:50%; background:var(--line)}
+.url{flex:1; min-width:0; font-size:13px; color:var(--soft); background:var(--panel); border:1px solid var(--line-soft); border-radius:8px; padding:5px 12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.app{display:grid; grid-template-columns:200px minmax(0,1fr); min-height:430px}
+.side{border-right:1px solid var(--line-soft); padding:16px 12px; display:flex; flex-direction:column; gap:4px; background:var(--bg-raised)}
+.side .ws{display:flex; align-items:center; gap:8px; font-weight:600; font-size:14px; padding:4px 8px 14px}
+.side .ws svg{width:20px; height:20px}
+.side .item{display:flex; justify-content:space-between; font-size:14px; color:var(--muted); padding:7px 10px; border-radius:8px}
+.side .item.on{background:var(--panel-2); color:var(--fg)}
+.side .item em{font-style:normal; font-size:12px; background:var(--gold); color:var(--on-gold); border-radius:999px; padding:0 7px; font-weight:700}
+.side .label{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--soft); padding:16px 10px 6px}
+.stage{padding:22px; display:flex; flex-direction:column; gap:16px; min-width:0}
+.stage-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px}
+.stage-head h3{font-size:18px; font-weight:600}
+.stage-head h3:focus{outline:none}
+.stage-head .id{font-size:13px; color:var(--soft); font-variant-numeric:tabular-nums}
+@media (max-width:760px){ .app{grid-template-columns:minmax(0,1fr)} .side{display:none} .stage{padding:16px} }
+
+.card{border:1px solid var(--line); border-radius:12px; background:var(--panel-2); padding:16px}
+.meta{display:grid; grid-template-columns:110px minmax(0,1fr); gap:6px 14px; font-size:14px; margin:0}
+.meta dt{color:var(--soft)}
+.meta dd{margin:0; overflow-wrap:anywhere}
+.quote{border-left:3px solid var(--gold); padding:4px 0 4px 14px; color:var(--fg); font-size:15px}
+.files{display:flex; flex-wrap:wrap; gap:8px; list-style:none}
+.file{font-size:13px; padding:4px 10px; border:1px dashed var(--ctl); border-radius:6px; color:var(--muted); overflow-wrap:anywhere}
+.chip{display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; padding:3px 10px; border-radius:999px}
+.chip.ok{background:var(--ok-bg); color:var(--ok)}
+.chip.flag{background:var(--flag-bg); color:var(--flag)}
+.chip.info{background:var(--info-bg); color:var(--info)}
+.chip.muted{background:var(--bg-raised); color:var(--soft)}
+.clock{display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:var(--gold-ink)}
+.clock::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--gold)}
+.table-scroll{overflow-x:auto}
+.rows{width:100%; border-collapse:collapse; font-size:14px}
+.rows th{text-align:left; font-weight:600; color:var(--soft); font-size:13px; padding:0 10px 8px 0}
+.rows th:last-child{text-align:right; padding-right:0}
+.rows td{padding:10px 10px 10px 0; border-top:1px solid var(--line-soft); vertical-align:top; overflow-wrap:anywhere}
+.rows td:last-child{padding-right:0; text-align:right}
+.track{display:flex; flex-wrap:wrap; gap:6px 4px; align-items:center; list-style:none}
+.stg{display:inline-flex; align-items:center; gap:6px; font-size:14px; padding:6px 12px; border-radius:999px; border:1px solid var(--line); color:var(--soft)}
+.stg:not(:last-child)::after{content:"→"; content:"→" / ""; color:var(--soft); margin:0 -4px 0 8px; font-size:12px}
+.track .stg:not(:last-child){margin-right:10px}
+.stg.done{color:var(--ok); border-color:var(--ok-bg); background:var(--ok-bg)}
+.stg.done::before{content:"✓"; content:"✓" / ""; font-weight:700}
+.stg.now{color:var(--on-gold); background:var(--gold); border-color:var(--gold); font-weight:600}
+.stg.now::after{color:var(--on-gold)}
+.waiting{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:14px; color:var(--muted)}
+.waiting b{color:var(--fg); font-weight:600}
+.draft{font-family:var(--font-display); font-size:16px; line-height:1.6; color:var(--fg); background:var(--panel); border:1px solid var(--line-soft); border-radius:10px; padding:14px 16px}
+.draft[contenteditable="true"]{border-color:var(--ctl)}
+.actions{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.done-banner{display:flex; align-items:center; gap:10px; background:var(--ok-bg); color:var(--ok); border-radius:10px; padding:10px 14px; font-weight:600; font-size:14px}
+.done-banner:focus{outline:3px solid var(--focus); outline-offset:3px}
+.audit{list-style:none; display:grid; gap:8px; font-size:14px}
+.audit li{display:grid; grid-template-columns:130px minmax(0,1fr); gap:10px; color:var(--muted)}
+.audit .t{color:var(--soft); font-variant-numeric:tabular-nums}
+@media (max-width:520px){ .audit li{grid-template-columns:minmax(0,1fr); gap:0} .meta{grid-template-columns:minmax(0,1fr); gap:0} .meta dt{margin-top:6px} }
+
+.stepper{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px 18px; border-top:1px solid var(--line-soft); background:var(--bg-raised)}
+.steps{display:flex; gap:6px; flex-wrap:wrap}
+.step-btn{width:36px; height:36px; border-radius:50%; border:1px solid var(--ctl); background:var(--panel); color:var(--muted); font-weight:600; font-size:14px; cursor:pointer; font-variant-numeric:tabular-nums}
+.step-btn.seen{color:var(--fg)}
+.step-btn[aria-current="step"]{background:var(--gold); color:var(--on-gold); border-color:var(--gold)}
+.caption{flex:1 1 280px; min-width:0; font-size:15px; color:var(--muted)}
+.caption b{color:var(--fg); font-weight:600}
+.nav-step{display:flex; gap:8px}
+.nav-step .btn{min-height:42px; padding:0 14px; font-size:14px}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.demo-note{text-align:center; font-size:13px; color:var(--soft); margin-top:12px}
+
+/* Facts row */
+.facts{border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); background:var(--bg-raised)}
+.facts ul{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); list-style:none}
+.fact{padding:28px 20px; display:flex; flex-direction:column; gap:6px}
+.fact + .fact{border-left:1px solid var(--line-soft)}
+.fact strong{font-family:var(--font-display); font-weight:500; font-size:40px; line-height:1; color:var(--gold-ink); font-variant-numeric:tabular-nums}
+.fact span{font-size:15px; color:var(--muted); max-width:24ch}
+@media (max-width:820px){ .facts ul{grid-template-columns:repeat(2, minmax(0,1fr))} .fact:nth-child(3){border-left:0} .fact:nth-child(n+3){border-top:1px solid var(--line-soft)} }
+
+/* Sections */
+.section{padding-block:88px}
+.section.tight{padding-top:0}
+.eyebrow{font-size:13px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-ink)}
+.sec-head{display:flex; flex-direction:column; gap:14px; max-width:720px; margin-bottom:40px}
+.sec-head h2{font-family:var(--font-display); font-weight:500; font-size:clamp(32px, 4.4vw, 50px); line-height:1.08; letter-spacing:-.02em}
+.sec-head p{font-size:18px; color:var(--muted); max-width:60ch}
+
+/* Services */
+.svcs{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; list-style:none}
+.svc{border:1px solid var(--line); border-radius:16px; padding:24px; background:var(--panel); display:flex; flex-direction:column; gap:12px; min-width:0}
+.svc:first-child{border-color:var(--gold)}
+.svc .tag{font-size:13px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-ink)}
+.svc h3{font-family:var(--font-display); font-weight:500; font-size:26px; line-height:1.15}
+.svc p{color:var(--muted); font-size:15.5px}
+.svc ul{list-style:none; display:grid; gap:8px; font-size:15px; padding-top:4px}
+.svc li{display:flex; gap:10px}
+.svc li::before{content:""; flex:none; width:6px; height:6px; margin-top:9px; border-radius:50%; background:var(--gold)}
+.more{margin-top:auto; padding-top:8px; font-weight:600; font-size:15px; color:var(--fg); text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:5px; text-decoration-thickness:2px; align-self:flex-start}
+.more:hover{color:var(--gold-ink)}
+@media (max-width:900px){ .svcs{grid-template-columns:minmax(0,1fr)} }
+
+/* Work */
+.works{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px; list-style:none}
+.work{border:1px solid var(--line); border-radius:18px; background:var(--panel); overflow:hidden; display:flex; flex-direction:column; min-width:0}
+.work-art{background:var(--bg-raised); border-bottom:1px solid var(--line-soft); padding:28px; display:flex; justify-content:center; align-items:center; min-height:230px}
+.work-body{padding:24px; display:flex; flex-direction:column; gap:12px; flex:1}
+.work-kind{order:-1; display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:13px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-ink)}
+.work-kind .status{letter-spacing:0; text-transform:none; font-weight:600; color:var(--ok); background:var(--ok-bg); border-radius:999px; padding:2px 10px}
+.work h3{font-family:var(--font-display); font-weight:500; font-size:32px; line-height:1.1}
+.work .sub{color:var(--fg); font-weight:600; font-size:16px}
+.work p.desc{color:var(--muted); font-size:15.5px}
+.did{display:flex; flex-wrap:wrap; gap:8px; list-style:none}
+.did li{font-size:13.5px; padding:4px 12px; border-radius:999px; border:1px solid var(--line); color:var(--muted); background:var(--bg-raised)}
+.ext{margin-top:auto; padding-top:6px; align-self:flex-start; font-weight:600; color:var(--fg); text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:5px; text-decoration-thickness:2px}
+.ext:hover{color:var(--gold-ink)}
+@media (max-width:860px){ .works{grid-template-columns:minmax(0,1fr)} }
+
+/* FlightLine art: a spotter card */
+.spot{width:min(250px, 100%); border-radius:14px; padding:12px; background:linear-gradient(160deg, var(--panel-2), var(--panel)); border:2px solid var(--gold); box-shadow:0 18px 40px -20px var(--shadow); transform:rotate(-2deg); display:flex; flex-direction:column; gap:10px}
+.spot-top{display:flex; justify-content:space-between; font-size:11.5px; font-weight:700; letter-spacing:.1em; color:var(--gold-ink)}
+.spot-pic{height:96px; border-radius:8px; background:linear-gradient(180deg, var(--info-bg), var(--panel-2)); display:flex; align-items:center; justify-content:center; color:var(--fg)}
+.spot-pic svg{width:64px; height:64px; transform:rotate(45deg)}
+.spot-name{font-family:var(--font-display); font-size:22px; line-height:1.1}
+.spot-rows{display:grid; grid-template-columns:auto 1fr; gap:2px 10px; font-size:12.5px; margin:0}
+.spot-rows dt{color:var(--soft)}
+.spot-rows dd{margin:0; text-align:right; color:var(--fg)}
+/* Advertiz art: an agent team */
+.team{display:flex; flex-direction:column; align-items:stretch; gap:8px; width:min(300px, 100%)}
+.agent{display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:var(--panel)}
+.agent i{flex:none; width:30px; height:30px; border-radius:8px; background:var(--info-bg); color:var(--info); display:grid; place-items:center; font-style:normal; font-weight:700; font-size:13px}
+.agent b{font-size:14.5px; font-weight:600}
+.agent span{display:block; font-size:12.5px; color:var(--soft)}
+.agent.human{border-color:var(--gold)}
+.agent.human i{background:var(--gold); color:var(--on-gold)}
+.link-line{width:2px; height:10px; margin-left:28px; background:var(--ctl)}
+
+/* Before / after */
+.ba{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px}
+.ba-col{border:1px solid var(--line); border-radius:16px; padding:22px; display:flex; flex-direction:column; gap:12px; min-width:0}
+.ba-col.before{background:var(--bg-raised)}
+.ba-col.after{background:var(--panel); border-color:var(--gold)}
+.ba-label{font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--soft)}
+.ba-col.after .ba-label{color:var(--gold-ink)}
+.scraps{list-style:none; display:grid; gap:12px}
+.scrap{border:1px solid var(--line-soft); background:var(--panel); border-radius:10px; padding:12px 14px; font-size:14px; color:var(--muted)}
+.scrap b{display:block; color:var(--fg); font-weight:600; margin-bottom:2px; overflow-wrap:anywhere}
+.scrap.tilt-a{transform:rotate(-.6deg)}
+.scrap.tilt-b{transform:rotate(.5deg)}
+.scrap.note{background:var(--flag-bg); color:var(--fg); border-color:transparent}
+.tally{margin-top:auto; font-size:14px; font-weight:600; color:var(--flag)}
+.item-head{display:flex; flex-direction:column; gap:2px}
+.item-head small{color:var(--soft); font-size:13px}
+.item-head b{font-size:17px}
+.gains{list-style:none; display:grid; gap:8px; font-size:15px}
+.gains li::before{content:"✓"; content:"✓" / ""; color:var(--ok); font-weight:700; margin-right:8px}
+@media (max-width:820px){ .ba{grid-template-columns:minmax(0,1fr)} }
+
+/* Capability grid */
+.grid3{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; list-style:none}
+.cap{border:1px solid var(--line); border-radius:14px; padding:22px; background:var(--panel); display:flex; flex-direction:column; gap:10px}
+.cap .tag{font-size:13px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-ink)}
+.cap h3{font-family:var(--font-display); font-weight:500; font-size:23px; line-height:1.2}
+.cap p{color:var(--muted); font-size:15px}
+@media (max-width:900px){ .grid3{grid-template-columns:repeat(2, minmax(0,1fr))} }
+@media (max-width:560px){ .grid3{grid-template-columns:minmax(0,1fr)} }
+
+/* Use cases */
+.cases{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); border:1px solid var(--line); border-radius:16px; overflow:hidden; list-style:none}
+.case{padding:22px; display:flex; flex-direction:column; gap:6px; border-right:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); background:var(--bg-raised)}
+.case:nth-child(3n){border-right:0}
+.case:nth-last-child(-n+3){border-bottom:0}
+.case h3{font-size:17px; font-weight:600}
+.case p{font-size:15px; color:var(--muted)}
+.case .who{font-size:13.5px; color:var(--soft)}
+@media (max-width:900px){
+  .cases{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .case:nth-child(3n){border-right:1px solid var(--line-soft)}
+  .case:nth-child(2n){border-right:0}
+  .case:nth-last-child(-n+3){border-bottom:1px solid var(--line-soft)}
+  .case:nth-last-child(-n+2){border-bottom:0}
+}
+@media (max-width:560px){
+  .cases{grid-template-columns:minmax(0,1fr)}
+  .case{border-right:0 !important; border-bottom:1px solid var(--line-soft) !important}
+  .case:last-child{border-bottom:0 !important}
+}
+
+/* Integrations marquee, with a pause control (WCAG 2.2.2) */
+.marquee-bar{display:flex; justify-content:flex-end; margin-bottom:12px}
+.marquee{overflow:hidden; border-block:1px solid var(--line-soft); padding-block:14px; -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)}
+.marquee + .marquee{border-top:0}
+.track-m{display:flex; width:max-content; animation:slide 60s linear infinite}
+.marquee.rev .track-m{animation-direction:reverse; animation-duration:70s}
+.set{display:flex; gap:12px; padding-right:12px; list-style:none}
+.sys{font-size:15px; font-weight:500; padding:8px 16px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--fg); white-space:nowrap}
+.sys.model{color:var(--muted)}
+.marquee:hover .track-m{animation-play-state:paused}
+@keyframes slide{ to{ transform:translateX(-50%) } }
+.static .marquee{-webkit-mask-image:none; mask-image:none}
+.static .track-m{animation:none; width:auto}
+.static .set{flex-wrap:wrap; justify-content:center; padding:0 max(16px, env(safe-area-inset-right,0px)) 0 max(16px, env(safe-area-inset-left,0px)); width:100%}
+.static .set[aria-hidden="true"]{display:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .marquee{-webkit-mask-image:none; mask-image:none}
+  .track-m{animation:none; width:auto}
+  .set{flex-wrap:wrap; justify-content:center; padding:0 max(16px, env(safe-area-inset-right,0px)) 0 max(16px, env(safe-area-inset-left,0px)); width:100%}
+  .set[aria-hidden="true"]{display:none}
+  .marquee-bar{display:none}
+}
+
+/* Engagement */
+.phases{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; list-style:none}
+.phase{border-top:2px solid var(--gold); padding-top:18px; display:flex; flex-direction:column; gap:10px}
+.phase .n{font-family:var(--font-display); font-size:15px; color:var(--gold-ink)}
+.phase h3{font-family:var(--font-display); font-weight:500; font-size:26px}
+.phase p{color:var(--muted); font-size:15.5px}
+@media (max-width:820px){ .phases{grid-template-columns:minmax(0,1fr); gap:28px} }
+
+/* Ownership */
+.own{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:40px; align-items:start}
+.own-copy{display:flex; flex-direction:column; gap:16px}
+.own-copy h2{font-family:var(--font-display); font-weight:500; font-size:clamp(32px, 4.4vw, 50px); line-height:1.08; letter-spacing:-.02em}
+.own-copy p{color:var(--muted); font-size:17px; max-width:56ch}
+.places{display:grid; gap:12px; list-style:none}
+.place{border:1px solid var(--line); border-radius:12px; padding:16px 18px; background:var(--panel); display:flex; flex-direction:column; gap:4px}
+.place b{font-size:16px}
+.place span{font-size:15px; color:var(--muted)}
+.place.a11y{border-color:var(--gold)}
+@media (max-width:820px){ .own{grid-template-columns:minmax(0,1fr)} }
+
+/* Software band */
+.band{border:1px solid var(--gold); border-radius:20px; padding:36px; background:linear-gradient(135deg, var(--panel), var(--bg-raised)); display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:28px; align-items:center}
+.band h2{font-family:var(--font-display); font-weight:500; font-size:clamp(28px, 3.6vw, 40px); line-height:1.1; margin-top:8px}
+.band p.body{color:var(--muted); font-size:16.5px; margin-top:12px}
+.band ul{list-style:none; display:grid; gap:10px; font-size:15px}
+.band li{display:flex; gap:10px}
+.band li::before{content:""; flex:none; width:8px; height:8px; margin-top:8px; border-radius:50%; background:var(--gold)}
+@media (max-width:820px){ .band{grid-template-columns:minmax(0,1fr); padding:24px} }
+
+/* FAQ */
+.faq{display:grid; gap:10px; max-width:820px}
+.faq details{border:1px solid var(--line); border-radius:12px; background:var(--panel)}
+.faq summary{cursor:pointer; list-style:none; padding:18px 20px; font-weight:600; font-size:16.5px; display:flex; justify-content:space-between; gap:16px; border-radius:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+"; content:"+" / ""; color:var(--gold-ink); font-size:22px; line-height:1}
+.faq details[open] summary::after{content:"−"; content:"−" / ""}
+.faq details p{padding:0 20px 18px; color:var(--muted); font-size:15.5px; max-width:68ch}
+
+/* Accessibility statement */
+.a11y-band{border-top:1px solid var(--line-soft); background:var(--bg-raised); padding-block:48px}
+.a11y-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:28px}
+.a11y-grid h2{font-family:var(--font-display); font-weight:500; font-size:30px; line-height:1.15}
+.a11y-grid p{color:var(--muted); font-size:15.5px; max-width:70ch}
+.a11y-grid p + p{margin-top:10px}
+.a11y-list{list-style:none; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px 24px; margin-block:14px; font-size:15px}
+.a11y-list li{display:flex; gap:10px}
+.a11y-list li::before{content:"✓"; content:"✓" / ""; color:var(--ok); font-weight:700}
+.a11y-grid strong{color:var(--fg); font-weight:600}
+@media (max-width:820px){ .a11y-grid{grid-template-columns:minmax(0,1fr)} .a11y-list{grid-template-columns:minmax(0,1fr)} }
+
+/* Contact */
+.contact{text-align:center}
+.contact .wrap{display:flex; flex-direction:column; align-items:center; gap:18px}
+.contact h2{font-family:var(--font-display); font-weight:500; font-size:clamp(36px, 5.4vw, 64px); line-height:1.04; letter-spacing:-.02em; max-width:16ch}
+.contact .lede{color:var(--muted); font-size:18px; max-width:52ch}
+.mailbox{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; border:1px solid var(--line); border-radius:14px; background:var(--panel); padding:8px 8px 8px 18px; max-width:100%}
+.mailbox code{font-family:var(--font-body); font-size:18px; font-weight:600; user-select:all; overflow-wrap:anywhere}
+.copy-msg{font-size:15px; color:var(--ok); min-height:24px}
+
+/* Footer */
+footer{border-top:1px solid var(--line-soft); padding-block:28px}
+footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; font-size:14px; color:var(--soft)}
+footer .brand span{font-size:19px}
+footer .brand svg{width:24px; height:24px}
+footer a.plain{color:var(--muted); text-underline-offset:3px}
+
+/* Windows High Contrast / forced colors */
+@media (forced-colors: active){
+  .hero h1 .line2{background:none; color:CanvasText}
+  .tab[aria-pressed="true"], .step-btn[aria-current="step"], .stg.now{outline:3px solid Highlight; outline-offset:2px}
+  .btn, .tab, .step-btn{border:1px solid ButtonText}
+  .marquee{-webkit-mask-image:none; mask-image:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Orchestrata, back to top">
+      <svg viewBox="0 0 80 80" aria-hidden="true" focusable="false"><circle cx="40" cy="40" r="32" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="18" y="22" width="38" height="4.5" fill="currentColor"/><rect x="18" y="37.5" width="28" height="4.5" fill="currentColor"/><rect x="18" y="53" width="34" height="4.5" fill="currentColor"/></svg>
+      <span>Orchestrata</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#engage">How we engage</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-gold" href="#contact"><span class="cta-long">Book a working session</span><span class="cta-short">Contact us</span></a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="pill"><b>MBE</b>AI consulting, workflows and apps</p>
+      <h1 id="hero-title">AI operations for <span class="line2">government work.</span></h1>
+      <p class="lede">Orchestrata is an AI consulting firm. We turn document-heavy processes into AI workflows on the systems you already have, and we design and build AI agents and apps. Agents read, sort and draft. Your people make every decision.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#contact">Book a working session</a>
+        <a class="btn btn-ghost" href="#demo">See a workflow run</a>
+      </div>
+      <ul class="assurances" aria-label="Commitments">
+        <li>Keep your current systems</li>
+        <li>Your cloud or your data center</li>
+        <li>Section 508 and WCAG 2.1 AA</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="demo" id="demo" aria-labelledby="demo-title">
+    <div class="wrap">
+      <h2 id="demo-title" class="sr">Sample workflow demo</h2>
+      <div class="demo-tabs" role="group" aria-label="Choose a sample workflow">
+        <button class="tab" type="button" data-scen="records" aria-pressed="true">Public records request<small>City clerk</small></button>
+        <button class="tab" type="button" data-scen="permits" aria-pressed="false">Permit application<small>Building and planning</small></button>
+        <button class="tab" type="button" data-scen="housing" aria-pressed="false">Housing recertification<small>Housing authority</small></button>
+      </div>
+      <div class="window">
+        <div class="chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="demo-url">bellvista.orchestrata.io</span></div>
+        <div class="app">
+          <div class="side" aria-hidden="true">
+            <div class="ws"><svg viewBox="0 0 80 80" focusable="false"><circle cx="40" cy="40" r="32" fill="none" stroke="currentColor" stroke-width="6"/><rect x="18" y="22" width="38" height="6" fill="currentColor"/><rect x="18" y="37" width="28" height="6" fill="currentColor"/><rect x="18" y="52" width="34" height="6" fill="currentColor"/></svg>City of Bellvista</div>
+            <span class="item on">My work <em>4</em></span>
+            <span class="item">Team queue</span>
+            <span class="item">Deadlines</span>
+            <span class="item">Reports</span>
+            <span class="label">Workflows</span>
+            <span class="item" data-side="records">Public records</span>
+            <span class="item" data-side="permits">Permits</span>
+            <span class="item" data-side="housing">Housing</span>
+          </div>
+          <div class="stage" id="stage"></div>
+        </div>
+        <div class="stepper">
+          <div class="steps" id="steps" role="group" aria-label="Workflow steps"></div>
+          <p class="caption" id="caption" aria-live="polite"></p>
+          <div class="nav-step">
+            <button class="btn btn-ghost" type="button" id="prev">Back</button>
+            <button class="btn btn-gold" type="button" id="next">Next step</button>
+          </div>
+        </div>
+      </div>
+      <p class="demo-note">Sample workflows for a fictional city. Names, records and figures are illustrative.</p>
+    </div>
+  </section>
+
+  <section class="facts" aria-labelledby="facts-title">
+    <h2 id="facts-title" class="sr">At a glance</h2>
+    <div class="wrap">
+      <ul>
+        <li class="fact"><strong>0</strong><span>systems you have to replace</span></li>
+        <li class="fact"><strong>1</strong><span>workflow to start, proven before we expand</span></li>
+        <li class="fact"><strong>100%</strong><span>of decisions made by your people</span></li>
+        <li class="fact"><strong>4</strong><span>places it can run: AWS, Azure, Google Cloud or on premises</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">What we do</p>
+        <h2 id="services-title">AI consulting, from first plan to running system.</h2>
+        <p>Most of our work is in government and regulated industries. We also help companies of any size design and ship AI agents and apps.</p>
+      </div>
+      <ul class="svcs">
+        <li class="svc">
+          <p class="tag">AI workflows</p>
+          <h3>Document-heavy work, automated</h3>
+          <p>Records requests, permits, benefits, contracts and claims rebuilt as AI workflows on the systems you already run.</p>
+          <ul>
+            <li>Intake, extraction and routing</li>
+            <li>A person approves every decision</li>
+            <li>Full audit trail and records retention</li>
+          </ul>
+          <a class="more" href="#demo">See a workflow run</a>
+        </li>
+        <li class="svc">
+          <p class="tag">AI consulting</p>
+          <h3>A plan you can defend</h3>
+          <p>For leaders who need to know where AI fits, what it will cost and how to govern it, before they buy anything.</p>
+          <ul>
+            <li>AI readiness assessments</li>
+            <li>Use-case selection and business case</li>
+            <li>AI policy and governance</li>
+            <li>Vendor and model selection</li>
+          </ul>
+          <a class="more" href="#engage">How we engage</a>
+        </li>
+        <li class="svc">
+          <p class="tag">AI agents and apps</p>
+          <h3>Designed, built and shipped</h3>
+          <p>We design and build AI agents and apps, from the first spec to a product in people’s hands.</p>
+          <ul>
+            <li>Agent design, prompts and testing</li>
+            <li>iPhone and web apps</li>
+            <li>Connections to your data and systems</li>
+          </ul>
+          <a class="more" href="#work">See our work</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tight" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Selected work</p>
+        <h2 id="work-title">What we’re building now.</h2>
+        <p>We start from a real problem, put AI where it earns its place, and ship.</p>
+      </div>
+      <ul class="works">
+        <li class="work">
+          <div class="work-art">
+            <div class="spot" role="img" aria-label="Illustration of a FlightLine spotter card for an Airbus A321neo, spotted at LAX">
+              <div class="spot-top" aria-hidden="true"><span>FLIGHT TRADER</span><span>No. 042</span></div>
+              <div class="spot-pic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path fill="currentColor" d="M32 4c2 0 3 2 3 5v15l22 12v5l-22-6v13l7 5v4l-10-3-10 3v-4l7-5V35L7 41v-5l22-12V9c0-3 1-5 3-5z"/></svg></div>
+              <div class="spot-name" aria-hidden="true">Airbus A321neo</div>
+              <dl class="spot-rows" aria-hidden="true"><dt>Spotted</dt><dd>LAX</dd><dt>Type</dt><dd>Narrowbody</dd><dt>Livery</dt><dd>Identified by AI</dd></dl>
+            </div>
+          </div>
+          <div class="work-body">
+            <h3>FlightLine</h3>
+            <p class="work-kind">Built by Orchestrata<span class="sr">.</span> <span class="status">Coming soon to the App Store</span></p>
+            <p class="sub">The plane-spotting app and community, for iPhone</p>
+            <p class="desc">Spotters take a photo and FlightLine’s built-in AI identifies the aircraft type and airline livery. Every spot becomes a collectible card, and a flight map shows what’s in the air nearby.</p>
+            <ul class="did" aria-label="What we did">
+              <li>Product design</li><li>iPhone app</li><li>AI image recognition</li><li>Cloud backend and sign-in</li>
+            </ul>
+            <a class="ext" href="https://getflightline.app" target="_blank" rel="noopener">Visit getflightline.app<span class="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li class="work">
+          <div class="work-art">
+            <div class="team" role="img" aria-label="Illustration of an agent team: a research agent, a drafting agent and a review agent, then a person approves">
+              <div class="agent" aria-hidden="true"><i>1</i><div><b>Research agent</b><span>Finds the leads and the facts</span></div></div>
+              <div class="link-line" aria-hidden="true"></div>
+              <div class="agent" aria-hidden="true"><i>2</i><div><b>Drafting agent</b><span>Writes the pitch, post or ad</span></div></div>
+              <div class="link-line" aria-hidden="true"></div>
+              <div class="agent" aria-hidden="true"><i>3</i><div><b>Review agent</b><span>Checks brand, facts and tone</span></div></div>
+              <div class="link-line" aria-hidden="true"></div>
+              <div class="agent human" aria-hidden="true"><i>✓</i><div><b>A person approves</b><span>Nothing goes out without a yes</span></div></div>
+            </div>
+          </div>
+          <div class="work-body">
+            <h3>Advertiz.ai</h3>
+            <p class="work-kind">Partner<span class="sr">.</span> <span class="status">Active</span></p>
+            <p class="sub">Design and publishing platform for ads, video and social media</p>
+            <p class="desc">We work with the Advertiz.ai team to turn its platform into AI agents for real business use cases. We find the use case, design the agent team and write the specs and prompts the agents run on.</p>
+            <ul class="did" aria-label="What we did">
+              <li>Use-case design</li><li>Agent team design</li><li>Specs and prompts</li><li>Client pitches</li>
+            </ul>
+            <a class="ext" href="https://www.advertiz.ai" target="_blank" rel="noopener">Visit advertiz.ai<span class="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tight" id="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Why it exists</p>
+        <h2 id="why-title">Government work still moves by forwarded email.</h2>
+        <p>A permit packet lands as a PDF in a shared inbox, then waits for whoever remembers to pass it on. Orchestrata gives every item a path, an owner and a clock.</p>
+      </div>
+      <div class="ba">
+        <div class="ba-col before">
+          <h3 class="ba-label">Today</h3>
+          <ul class="scraps">
+            <li class="scrap tilt-a"><b>RE: RE: FW: Mesa Verde ADU packet, insurance cert??</b>Did anyone send this to Planning? The applicant says they emailed it twice.</li>
+            <li class="scrap tilt-b"><b>intake_log_FY27_FINAL(2).xlsx</b>Row 412. Status: “pending?” Owner: blank.</li>
+            <li class="scrap"><b>#building-permits</b>Can someone check whether Fire signed off on Mesa Verde?</li>
+            <li class="scrap note tilt-a"><b>Note to self</b>Call the applicant about the license number. Who has the file?</li>
+          </ul>
+          <p class="tally">11 days, 23 emails, 3 departments</p>
+        </div>
+        <div class="ba-col after">
+          <h3 class="ba-label">With Orchestrata</h3>
+          <div class="item-head"><small>PMT-2026-0877, ADU permit</small><b>2208 Mesa Verde Dr</b></div>
+          <ol class="track" aria-label="Permit stages">
+            <li class="stg done">Intake<span class="sr">, complete</span></li>
+            <li class="stg done">Completeness<span class="sr">, complete</span></li>
+            <li class="stg now">Planning<span class="sr">, current stage</span></li>
+            <li class="stg">Building</li>
+            <li class="stg">Issue</li>
+          </ol>
+          <p class="waiting"><span>Waiting on <b>Planning</b></span><span>Reminder <b>Wed 9:00 AM</b></span><span>Due <b>Dec 16</b></span></p>
+          <ul class="gains">
+            <li>Staff and the applicant can see where it stands</li>
+            <li>Missing items are requested on day one</li>
+            <li>Every decision is logged with who made it and why</li>
+            <li>Finished records file into your system automatically</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" id="build" aria-labelledby="build-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Inside a workflow</p>
+        <h2 id="build-title">From the inbox to the decision, in one flow.</h2>
+        <p>Six parts that work on top of your content systems, case systems and portals, with a person approving anything that matters.</p>
+      </div>
+      <ul class="grid3">
+        <li class="cap"><p class="tag">Intake</p><h3>One queue for everything that arrives</h3><p>Requests, applications and packets from portals, email and scanners land in one place with an owner.</p></li>
+        <li class="cap"><p class="tag">Read</p><h3>Documents sorted and fields pulled</h3><p>Agents identify each document and extract the fields your staff retype today.</p></li>
+        <li class="cap"><p class="tag">Check</p><h3>Missing items caught on day one</h3><p>Pages, signatures and licenses are checked against your checklist, and a request to the applicant is drafted.</p></li>
+        <li class="cap"><p class="tag">Route</p><h3>Work that moves itself</h3><p>Items go to the right reviewer with deadlines, reminders and escalation, across departments.</p></li>
+        <li class="cap"><p class="tag">Review</p><h3>Redactions and exemptions flagged</h3><p>Personal information and legal exemptions are flagged with the rule that applies, for staff or counsel to decide.</p></li>
+        <li class="cap"><p class="tag">Record</p><h3>A full audit trail, filed</h3><p>Every action is logged, and finished work is filed to your records system under your retention rules.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tight" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Where we start</p>
+        <h2 id="start-title">High-volume work with a legal clock.</h2>
+        <p>We start with one workflow where hours, delays and compliance risk are easy to measure, then expand from there.</p>
+      </div>
+      <ul class="cases">
+        <li class="case"><h3>Public records requests</h3><p>Search across email and files, redaction review and response letters, on deadline.</p><span class="who">Clerks, counsel, police records</span></li>
+        <li class="case"><h3>Permits and licensing</h3><p>Completeness checks, applicant requests and routing to plan review.</p><span class="who">Building, planning, fire</span></li>
+        <li class="case"><h3>Housing and benefits</h3><p>Intake, income verification and annual recertification.</p><span class="who">Housing authorities, social services</span></li>
+        <li class="case"><h3>HR and onboarding</h3><p>From signed offer to first day, across HR, IT and payroll.</p><span class="who">Human resources</span></li>
+        <li class="case"><h3>Contracts and procurement</h3><p>Intake, legal review and approvals, with the full record kept.</p><span class="who">Procurement, legal, finance</span></li>
+        <li class="case"><h3>Claims and case intake</h3><p>Document-heavy intake for regulated industries outside government.</p><span class="who">Insurance, utilities, healthcare administration</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tight" id="connect" aria-labelledby="connect-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Works with what you run</p>
+        <h2 id="connect-title">Your systems stay. The work moves between them.</h2>
+        <p>We connect to the content, case and business systems you already pay for, and use the AI models your security team approves.</p>
+      </div>
+      <div class="marquee-bar"><button class="btn btn-ghost" type="button" id="marquee-toggle" aria-pressed="false">Pause scrolling</button></div>
+    </div>
+    <div id="marquees">
+      <div class="marquee">
+        <div class="track-m">
+          <ul class="set" role="list" aria-label="Systems we connect to">
+            <li class="sys">Microsoft 365</li><li class="sys">SharePoint</li><li class="sys">Box</li><li class="sys">Google Workspace</li><li class="sys">Laserfiche</li><li class="sys">OpenText Documentum</li><li class="sys">Hyland OnBase</li><li class="sys">Salesforce</li><li class="sys">ServiceNow</li><li class="sys">Accela</li><li class="sys">Yardi</li><li class="sys">Esri ArcGIS</li><li class="sys">DocuSign</li><li class="sys">Workday</li><li class="sys">Oracle</li>
+          </ul>
+          <ul class="set" aria-hidden="true">
+            <li class="sys">Microsoft 365</li><li class="sys">SharePoint</li><li class="sys">Box</li><li class="sys">Google Workspace</li><li class="sys">Laserfiche</li><li class="sys">OpenText Documentum</li><li class="sys">Hyland OnBase</li><li class="sys">Salesforce</li><li class="sys">ServiceNow</li><li class="sys">Accela</li><li class="sys">Yardi</li><li class="sys">Esri ArcGIS</li><li class="sys">DocuSign</li><li class="sys">Workday</li><li class="sys">Oracle</li>
+          </ul>
+        </div>
+      </div>
+      <div class="marquee rev">
+        <div class="track-m">
+          <ul class="set" role="list" aria-label="AI models we work with">
+            <li class="sys model">Anthropic Claude</li><li class="sys model">OpenAI</li><li class="sys model">Google Gemini</li><li class="sys model">Azure OpenAI</li><li class="sys model">Amazon Bedrock</li><li class="sys model">Open models on your servers</li>
+          </ul>
+          <ul class="set" aria-hidden="true">
+            <li class="sys model">Anthropic Claude</li><li class="sys model">OpenAI</li><li class="sys model">Google Gemini</li><li class="sys model">Azure OpenAI</li><li class="sys model">Amazon Bedrock</li><li class="sys model">Open models on your servers</li>
+            <li class="sys model">Anthropic Claude</li><li class="sys model">OpenAI</li><li class="sys model">Google Gemini</li><li class="sys model">Azure OpenAI</li><li class="sys model">Amazon Bedrock</li><li class="sys model">Open models on your servers</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="engage" aria-labelledby="engage-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How we engage</p>
+        <h2 id="engage-title">One workflow, measured, then the next.</h2>
+        <p>Every engagement starts small and earns the right to grow, whether it’s a government workflow or a new AI product.</p>
+      </div>
+      <ol class="phases">
+        <li class="phase"><span class="n">Step 1</span><h3>Find the problem</h3><p>We sit with your team, pick the process or product idea with the most at stake, and measure how things run today.</p></li>
+        <li class="phase"><span class="n">Step 2</span><h3>Prove it</h3><p>We build a working pilot on your systems, with your people approving every step, and measure the same numbers again.</p></li>
+        <li class="phase"><span class="n">Step 3</span><h3>Run and expand</h3><p>We hand off with training and documentation, support it in production, then build the next piece on the same foundation.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section tight" id="own" aria-labelledby="own-title">
+    <div class="wrap own">
+      <div class="own-copy">
+        <p class="eyebrow">Yours to keep</p>
+        <h2 id="own-title">Configured, not custom-coded.</h2>
+        <p>Too many agencies are stuck with systems only one consultant can change. We configure workflows on open, documented foundations and train your team to run them. If we part ways, everything keeps working.</p>
+      </div>
+      <ul class="places" role="list">
+        <li class="place"><b>Your cloud</b><span>AWS, Azure or Google Cloud, including government regions.</span></li>
+        <li class="place"><b>Your data center</b><span>On your own servers, behind your firewall.</span></li>
+        <li class="place"><b>Your records rules</b><span>Retention, access and audit follow the policies you already have.</span></li>
+        <li class="place a11y"><b>Accessible by default</b><span>Every screen, letter and portal we build meets Section 508 and WCAG 2.1 AA.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tight" id="software" aria-labelledby="software-title">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <p class="eyebrow">Software in development</p>
+          <h2 id="software-title">Next: an AI records clerk.</h2>
+          <p class="body">Built for public records requests. It searches where records live, flags personal information and exemptions with citations, and drafts the response letter for staff to approve.</p>
+        </div>
+        <ul>
+          <li>Works alongside the request tracker you already use</li>
+          <li>Tracks the legal deadline on every request</li>
+          <li>Publishes released records so the next requester can find them</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Questions we hear first.</h2>
+      </div>
+      <div class="faq">
+        <details><summary>What does Orchestrata do?</summary><p>We’re an AI consulting firm. We help organizations decide where AI fits, then design and build it: AI workflows for document-heavy work, and AI agents and apps. We run the engagement end to end and leave your team able to operate what we build.</p></details>
+        <details><summary>Do you only work with government?</summary><p>No. Government and regulated industries are our focus, and we also take on AI consulting and product work for companies of any size. FlightLine and Advertiz.ai are two current examples.</p></details>
+        <details><summary>Do we have to replace our current systems?</summary><p>No. Orchestrata works on top of the content, case and business systems you already use. Records stay where they are, and the workflow moves work between them.</p></details>
+        <details><summary>Who makes the decisions?</summary><p>Your people. Agents read, sort, check and draft. Anything that releases information, approves an application or changes a record waits for a person, and every decision is logged.</p></details>
+        <details><summary>Where does our data live?</summary><p>In your environment. Workflows run in your cloud account or your data center, under your access controls and retention rules.</p></details>
+        <details><summary>Which AI models do you use?</summary><p>The ones your security team approves. We work with commercial models through your existing cloud agreements, or with open models running on your own servers.</p></details>
+        <details><summary>Is your work accessible?</summary><p>Yes. We design and test to Section 508 and WCAG 2.1 Level AA, including keyboard use, screen readers, color contrast and plain language. This site is built to the same standard.</p></details>
+        <details><summary>How do engagements work?</summary><p>We start with a short assessment of one workflow or product idea, then a pilot with clear before-and-after measures. Each phase has a fixed scope, so you know the cost before we start.</p></details>
+        <details><summary>Is Orchestrata a certified business?</summary><p>Yes. Orchestrata.io, Inc. is a California corporation certified as a minority business enterprise (MBE).</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="eyebrow">Get in touch</p>
+      <h2 id="contact-title">Your first workflow is one conversation away.</h2>
+      <p class="lede">Tell us which process eats the most hours, or which AI idea you want to test. We’ll come back with how we’d measure it and what a pilot would look like.</p>
+      <div class="mailbox">
+        <code id="email">sales@orchestrata.io</code>
+        <button class="btn btn-gold" type="button" id="copy">Copy email address</button>
+      </div>
+      <p class="copy-msg" id="copy-msg" role="status"></p>
+    </div>
+  </section>
+
+  <section class="a11y-band" id="accessibility" aria-labelledby="a11y-title">
+    <div class="wrap a11y-grid">
+      <h2 id="a11y-title">Accessibility</h2>
+      <div>
+        <p>Orchestrata builds to Section 508 of the Rehabilitation Act and WCAG 2.1 Level AA, and so does this site.</p>
+        <ul class="a11y-list">
+          <li>Works with a keyboard alone, with a skip link and a visible focus outline</li>
+          <li>Text contrast of 4.5:1 or higher in light and dark mode</li>
+          <li>Labeled landmarks, headings and controls for screen readers</li>
+          <li>Reflows to a single column and zooms to 400% without losing content</li>
+          <li>Honors reduced-motion settings, with a pause button for moving content</li>
+          <li>Supports Windows high contrast mode</li>
+        </ul>
+        <p>If anything here is hard to use, email <strong>info@orchestrata.io</strong> and we’ll provide the information in another format. Last reviewed November 2026.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Orchestrata, back to top">
+      <svg viewBox="0 0 80 80" aria-hidden="true" focusable="false"><circle cx="40" cy="40" r="32" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="18" y="22" width="38" height="4.5" fill="currentColor"/><rect x="18" y="37.5" width="28" height="4.5" fill="currentColor"/><rect x="18" y="53" width="34" height="4.5" fill="currentColor"/></svg>
+      <span>Orchestrata</span>
+    </a>
+    <p>© 2026 Orchestrata.io, Inc. · Santa Monica, California · MBE certified · <a class="plain" href="#accessibility">Accessibility</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+
+  var SCEN = {
+    records: {
+      url: "bellvista.orchestrata.io/records/PRA-2026-0412",
+      id: "PRA-2026-0412",
+      steps: [
+        { kind:"arrive", name:"Arrive", title:"New public records request", caption:"A records request lands in the clerk’s queue.",
+          d:{ from:"Maya Chen, Bellvista Ledger", via:"Records portal", received:"Mon, Nov 16, 9:12 AM", subject:"Harbor Street housing emails",
+              body:"All emails between Councilmember Dana Ortiz and Greenline Partners about the Harbor Street project, January through June 2026.",
+              files:[], clock:"Determination due Thu, Nov 26" } },
+        { kind:"sort", name:"Search", title:"214 records found in 3 sources", caption:"Agents search email, file shares and the document system, then sort what they find.",
+          d:{ head:["Records","Result"], rows:[["41 emails","Responsive","ok"],["6 emails","Duplicates removed","muted"],["2 emails","Privileged, held for counsel","flag"],["165 emails","Outside the date range","muted"]] } },
+        { kind:"check", name:"Review", title:"Review flags", caption:"Personal information and possible exemptions are flagged, each with the rule behind it.",
+          d:{ head:["Item","Found","Recommendation"], rows:[["Resident phone numbers","3 in 2 emails","Redact","flag"],["Personal email addresses","2 in 1 email","Redact","flag"],["Draft term sheet (attachment)","1 file","Counsel decides","info"],["Official and vendor names","Throughout","Release","ok"]] } },
+        { kind:"route", name:"Route", title:"In review with the City Attorney", caption:"The request moves to counsel with the deadline and a reminder attached.",
+          d:{ stages:[["Intake","done"],["Search","done"],["Counsel review","now"],["Response letter",""],["Release",""]], waiting:"City Attorney", reminder:"Tomorrow 9:00 AM", due:"Thu, Nov 26" } },
+        { kind:"approve", name:"Approve", title:"Response ready for approval", caption:"The clerk approves the drafted letter. Every step is on the record.",
+          d:{ summary:"Release 41 records with 5 redactions. Withhold 2 emails under attorney-client privilege.",
+              draft:"Dear Ms. Chen, the City of Bellvista has located 41 records responsive to your request and will release them by November 26, with limited redactions of residents’ personal contact information…",
+              approver:"Alex Romero, City Clerk",
+              audit:[["Nov 16, 9:12 AM","Request received through the records portal"],["Nov 16, 9:14 AM","3 sources searched, 214 records found"],["Nov 16, 9:20 AM","5 redactions and 1 counsel question flagged"],["Nov 18, 2:05 PM","City Attorney resolved the counsel question"]] } }
+      ]
+    },
+    permits: {
+      url: "bellvista.orchestrata.io/permits/PMT-2026-0877",
+      id: "PMT-2026-0877",
+      steps: [
+        { kind:"arrive", name:"Arrive", title:"New ADU permit application", caption:"A permit packet arrives through the applicant portal.",
+          d:{ from:"R. Alvarez, Alvarez Builders", via:"Permit portal", received:"Mon, Nov 16, 7:48 AM", subject:"ADU permit, 2208 Mesa Verde Dr",
+              body:"New detached ADU, 750 sq ft, rear yard. Plans and reports attached.",
+              files:["site_plan.pdf","title24_energy.pdf","owner_authorization.pdf","structural_calcs.pdf"], clock:"Completeness check due Wed, Dec 16" } },
+        { kind:"sort", name:"Sort", title:"4 documents identified", caption:"Agents identify every document in the packet and notice what’s missing.",
+          d:{ head:["Document","Type"], rows:[["site_plan.pdf","Site plan","ok"],["title24_energy.pdf","Title 24 energy report","ok"],["owner_authorization.pdf","Owner authorization, signed","ok"],["structural_calcs.pdf","Structural calculations","ok"],["Contractor license","Not in the packet","flag"]] } },
+        { kind:"check", name:"Check", title:"Checked against the ADU checklist", caption:"Key fields are pulled and checked. A request for the missing item is drafted.",
+          d:{ head:["Field","Value","Check"], rows:[["Parcel number","APN 412-087-019","Matches county record","ok"],["Unit size","750 sq ft","Within the limit","ok"],["Rear setback","4 ft","Meets the minimum","ok"],["Contractor license","Missing","Request drafted to applicant","flag"]] } },
+        { kind:"route", name:"Route", title:"In review with Planning", caption:"Planning and Building get the packet together, each with a deadline.",
+          d:{ stages:[["Intake","done"],["Completeness","done"],["Planning","now"],["Building",""],["Fire",""],["Issue",""]], waiting:"Planning", reminder:"Wed 9:00 AM", due:"Wed, Dec 16" } },
+        { kind:"approve", name:"Approve", title:"Completeness letter ready", caption:"The permit technician approves the letter to the applicant.",
+          d:{ summary:"Accept the packet pending one item, request the contractor license number, and route to Planning and Building together.",
+              draft:"Hello Mr. Alvarez, your ADU application for 2208 Mesa Verde Dr is in review. One item is missing: your contractor’s state license number. You can add it in the permit portal…",
+              approver:"Priya Shah, Permit Technician",
+              audit:[["Nov 16, 7:48 AM","Packet received through the permit portal"],["Nov 16, 7:51 AM","4 documents identified, 1 item missing"],["Nov 16, 7:55 AM","Checklist checked, license request drafted"],["Nov 16, 10:30 AM","Routed to Planning and Building"]] } }
+      ]
+    },
+    housing: {
+      url: "bellvista-housing.orchestrata.io/recert/REC-20417",
+      id: "REC-20417",
+      steps: [
+        { kind:"arrive", name:"Arrive", title:"Annual recertification documents", caption:"A household uploads its recertification documents through the tenant portal.",
+          d:{ from:"Household 20417", via:"Tenant portal", received:"Mon, Nov 16, 6:30 PM", subject:"Annual recertification",
+              body:"Uploading my paystubs, my mother’s benefit letter and our bank statement.",
+              files:["paystub_oct_1.jpg","paystub_oct_2.jpg","paystub_nov_1.jpg","benefit_letter_2026.pdf","bank_statement_oct.pdf"], clock:"Recertification due Tue, Dec 1" } },
+        { kind:"sort", name:"Sort", title:"5 documents identified", caption:"Agents identify each upload, including photos taken on a phone.",
+          d:{ head:["Document","Type"], rows:[["3 photos","Paystubs, October to November","ok"],["benefit_letter_2026.pdf","Social Security benefit letter","ok"],["bank_statement_oct.pdf","Bank statement","ok"],["Childcare receipts","Claimed last year, not uploaded","flag"]] } },
+        { kind:"check", name:"Verify", title:"Income verified from 5 documents", caption:"Income is calculated from the documents, and changes from last year are flagged.",
+          d:{ head:["Item","Value","Check"], rows:[["Earned income","$38,420 a year","From 3 paystubs","ok"],["Benefit income","$14,016 a year","From the benefit letter","ok"],["Change from last year","+12%","Flagged for caseworker","info"],["Childcare expense","Not provided","Request drafted to tenant","flag"]] } },
+        { kind:"route", name:"Route", title:"With the housing specialist", caption:"The file goes to the caseworker with the open item and the due date.",
+          d:{ stages:[["Intake","done"],["Verification","done"],["Caseworker review","now"],["Rent calculation",""],["Notice",""]], waiting:"Housing specialist", reminder:"Thu 9:00 AM", due:"Tue, Dec 1" } },
+        { kind:"approve", name:"Approve", title:"Request to tenant ready", caption:"The housing specialist approves the request. Rent is calculated once it arrives.",
+          d:{ summary:"Income verified from 5 documents. Ask for childcare receipts, then calculate rent.",
+              draft:"Hello, thank you for sending your recertification documents. To finish your review, please upload receipts for any childcare costs from the past 12 months…",
+              approver:"Marcus Lee, Housing Specialist",
+              audit:[["Nov 16, 6:30 PM","5 documents uploaded through the tenant portal"],["Nov 16, 6:33 PM","Documents identified, 1 item missing"],["Nov 16, 6:35 PM","Income verified, 12% change flagged"],["Nov 17, 9:00 AM","Assigned to the housing specialist"]] } }
+      ]
+    }
+  };
+
+  var state = { scen:"records", step:0, seen:{records:[0], permits:[0], housing:[0]}, approved:{} };
+  var stage = document.getElementById("stage");
+  var prevBtn = document.getElementById("prev");
+  var nextBtn = document.getElementById("next");
+
+  function chip(cls, text){ return '<span class="chip ' + esc(cls) + '">' + esc(text) + '</span>'; }
+  var stateWord = { done:", complete", now:", current stage" };
+
+  function panel(s, id){
+    var d = s.d, h = '<div class="stage-head"><h3 id="stage-title" tabindex="-1">' + esc(s.title) + '</h3><span class="id">' + esc(id) + '</span></div>';
+    if (s.kind === "arrive"){
+      h += '<div class="card"><dl class="meta"><dt>From</dt><dd>' + esc(d.from) + '</dd><dt>Received</dt><dd>' + esc(d.received) + ' via ' + esc(d.via) + '</dd><dt>Subject</dt><dd>' + esc(d.subject) + '</dd></dl></div>';
+      h += '<p class="quote">' + esc(d.body) + '</p>';
+      if (d.files.length) h += '<ul class="files" aria-label="Attachments">' + d.files.map(function(f){ return '<li class="file">' + esc(f) + '</li>'; }).join("") + '</ul>';
+      h += '<p class="clock">' + esc(d.clock) + '</p>';
+    } else if (s.kind === "sort"){
+      h += '<div class="table-scroll"><table class="rows"><caption class="sr">' + esc(s.title) + '</caption><thead><tr><th scope="col">' + esc(d.head[0]) + '</th><th scope="col">' + esc(d.head[1]) + '</th></tr></thead><tbody>' +
+        d.rows.map(function(r){ return '<tr><td>' + esc(r[0]) + '</td><td>' + chip(r[2], r[1]) + '</td></tr>'; }).join("") + '</tbody></table></div>';
+    } else if (s.kind === "check"){
+      h += '<div class="table-scroll"><table class="rows"><caption class="sr">' + esc(s.title) + '</caption><thead><tr><th scope="col">' + esc(d.head[0]) + '</th><th scope="col">' + esc(d.head[1]) + '</th><th scope="col">' + esc(d.head[2]) + '</th></tr></thead><tbody>' +
+        d.rows.map(function(r){ return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + chip(r[3], r[2]) + '</td></tr>'; }).join("") + '</tbody></table></div>';
+    } else if (s.kind === "route"){
+      h += '<ol class="track" aria-label="Stages">' + d.stages.map(function(st){
+        return '<li class="stg ' + esc(st[1]) + '">' + esc(st[0]) + (stateWord[st[1]] ? '<span class="sr">' + stateWord[st[1]] + '</span>' : '') + '</li>';
+      }).join("") + '</ol>';
+      h += '<p class="waiting"><span>Waiting on <b>' + esc(d.waiting) + '</b></span><span>Reminder <b>' + esc(d.reminder) + '</b></span><span>Due <b>' + esc(d.due) + '</b></span></p>';
+    } else if (s.kind === "approve"){
+      var ok = !!state.approved[state.scen];
+      h += '<p>' + esc(d.summary) + '</p><div class="draft" id="draft">' + esc(d.draft) + '</div>';
+      h += ok ? '<p class="done-banner" id="done-banner" tabindex="-1">✓ Approved and sent by ' + esc(d.approver) + '</p>'
+              : '<div class="actions"><button class="btn btn-gold" type="button" data-act="approve">Approve and send</button><button class="btn btn-ghost" type="button" data-act="edit">Edit draft</button></div>';
+      var rows = d.audit.slice();
+      if (ok) rows.push(["Just now", "Approved and sent by " + d.approver]);
+      h += '<ul class="audit" aria-label="Audit trail">' + rows.map(function(a){ return '<li><span class="t">' + esc(a[0]) + '</span><span>' + esc(a[1]) + '</span></li>'; }).join("") + '</ul>';
+    }
+    return h;
+  }
+
+  function render(focusTarget){
+    var sc = SCEN[state.scen], s = sc.steps[state.step], n = sc.steps.length;
+    stage.innerHTML = panel(s, sc.id);
+    document.getElementById("demo-url").textContent = sc.url;
+    document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-pressed", String(t.dataset.scen === state.scen)); });
+    document.querySelectorAll("[data-side]").forEach(function(a){ a.classList.toggle("on", a.dataset.side === state.scen); });
+    var seen = state.seen[state.scen];
+    document.getElementById("steps").innerHTML = sc.steps.map(function(x, i){
+      return '<button class="step-btn' + (seen.indexOf(i) >= 0 ? ' seen' : '') + '" type="button" data-step="' + i + '"' + (i === state.step ? ' aria-current="step"' : '') + ' aria-label="Step ' + (i+1) + ' of ' + n + ': ' + esc(x.name) + '">' + (i+1) + '</button>';
+    }).join("");
+    document.getElementById("caption").innerHTML = '<b>Step ' + (state.step+1) + ' of ' + n + ', ' + esc(s.name) + ':</b> ' + esc(s.caption);
+    prevBtn.disabled = state.step === 0;
+    nextBtn.disabled = state.step === n - 1;
+    nextBtn.textContent = state.step === n - 2 ? "Final step" : "Next step";
+
+    // Keep keyboard focus somewhere sensible after the content changes (WCAG 2.4.3).
+    var el = null;
+    if (focusTarget === "step") el = document.querySelector('[data-step="' + state.step + '"]');
+    else if (focusTarget === "stage") el = document.getElementById("stage-title");
+    else if (focusTarget === "done") el = document.getElementById("done-banner");
+    else if (focusTarget === "next") el = nextBtn;
+    if (el) el.focus();
+  }
+
+  function go(i, from){
+    var n = SCEN[state.scen].steps.length;
+    state.step = Math.max(0, Math.min(n - 1, i));
+    if (state.seen[state.scen].indexOf(state.step) < 0) state.seen[state.scen].push(state.step);
+    var target = null;
+    if (from === "step") target = "step";
+    else if (from === "next" && state.step === n - 1) target = "stage";
+    else if (from === "prev" && state.step === 0) target = "next";
+    render(target);
+  }
+
+  document.addEventListener("click", function(e){
+    var t = e.target.closest(".tab");
+    if (t){ state.scen = t.dataset.scen; state.step = 0; render(null); return; }
+    var sb = e.target.closest("[data-step]");
+    if (sb){ go(Number(sb.dataset.step), "step"); return; }
+    var a = e.target.closest("[data-act]");
+    if (a && a.dataset.act === "approve"){ state.approved[state.scen] = true; render("done"); return; }
+    if (a && a.dataset.act === "edit"){
+      var dr = document.getElementById("draft");
+      if (dr){
+        dr.setAttribute("contenteditable", "true");
+        dr.setAttribute("role", "textbox");
+        dr.setAttribute("aria-multiline", "true");
+        dr.setAttribute("aria-label", "Draft letter");
+        dr.focus();
+      }
+      return;
+    }
+  });
+  prevBtn.addEventListener("click", function(){ go(state.step - 1, "prev"); });
+  nextBtn.addEventListener("click", function(){ go(state.step + 1, "next"); });
+
+  // Pause control for the scrolling logos (WCAG 2.2.2).
+  var mq = document.getElementById("marquees"), mt = document.getElementById("marquee-toggle");
+  mt.addEventListener("click", function(){
+    var paused = mt.getAttribute("aria-pressed") !== "true";
+    mt.setAttribute("aria-pressed", String(paused));
+    mt.textContent = paused ? "Resume scrolling" : "Pause scrolling";
+    mq.classList.toggle("static", paused);
+  });
+
+  document.getElementById("copy").addEventListener("click", function(){
+    var addr = document.getElementById("email").textContent, msg = document.getElementById("copy-msg");
+    var fallback = function(){
+      var r = document.createRange(); r.selectNodeContents(document.getElementById("email"));
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      msg.textContent = "Email address selected. Press Control C or Command C to copy.";
+    };
+    try {
+      navigator.clipboard.writeText(addr).then(function(){ msg.textContent = "Copied " + addr; }, fallback);
+    } catch (err){ fallback(); }
+  });
+
+  render(null);
+})();
+</script>
+</body>
+</html>
