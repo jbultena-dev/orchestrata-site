@@ -24,7 +24,7 @@ img{max-width:100%}
   --bg:#0A0F2C; --bg-raised:#0F1640; --panel:#141C49; --panel-2:#1B2457; --line:#283270; --line-soft:#1E2760; --ctl:#646EA8;
   --fg:#F4F1E8; --muted:#AAB1D1; --soft:#8C94BA;
   --gold:#FFB627; --gold-ink:#FFC95A; --hl-from:#FFB627; --hl-to:#FFE3A6; --on-gold:#141B47; --focus:#FFB627;
-  --ok:#5ED19A; --ok-bg:#12382F; --flag:#FFC95A; --flag-bg:#3A2D0E; --info:#9DBBFF; --info-bg:#1B2A5E;
+  --ok:#5ED19A; --ok-bg:#12382F; --err:#FF9E94; --err-bg:#3B1824; --flag:#FFC95A; --flag-bg:#3A2D0E; --info:#9DBBFF; --info-bg:#1B2A5E;
   --glow:rgba(255,182,39,.13); --nav-bg:rgba(10,15,44,.9); --shadow:rgba(0,0,0,.35);
   --font-display:"Fraunces", Georgia, "Times New Roman", serif;
   --font-body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -35,7 +35,7 @@ img{max-width:100%}
     --bg:#FDFCF9; --bg-raised:#F3F4F9; --panel:#FFFFFF; --panel-2:#F5F6FB; --line:#D9DEEB; --line-soft:#E7EAF2; --ctl:#7D839F;
     --fg:#1E2761; --muted:#4E5266; --soft:#5F6485;
     --gold:#FFB627; --gold-ink:#8A5A00; --hl-from:#8A5A00; --hl-to:#B87300; --on-gold:#1E2761; --focus:#1E2761;
-    --ok:#1F7A4D; --ok-bg:#E1F2E9; --flag:#8A5A00; --flag-bg:#FFF0CF; --info:#1F5C99; --info-bg:#E4ECF8;
+    --ok:#1F7A4D; --ok-bg:#E1F2E9; --err:#B3261E; --err-bg:#FCE8E6; --flag:#8A5A00; --flag-bg:#FFF0CF; --info:#1F5C99; --info-bg:#E4ECF8;
     --glow:rgba(255,182,39,.16); --nav-bg:rgba(253,252,249,.92); --shadow:rgba(30,39,97,.12);
     color-scheme:light;
   }
@@ -44,7 +44,7 @@ img{max-width:100%}
   --bg:#FDFCF9; --bg-raised:#F3F4F9; --panel:#FFFFFF; --panel-2:#F5F6FB; --line:#D9DEEB; --line-soft:#E7EAF2; --ctl:#7D839F;
   --fg:#1E2761; --muted:#4E5266; --soft:#5F6485;
   --gold:#FFB627; --gold-ink:#8A5A00; --hl-from:#8A5A00; --hl-to:#B87300; --on-gold:#1E2761; --focus:#1E2761;
-  --ok:#1F7A4D; --ok-bg:#E1F2E9; --flag:#8A5A00; --flag-bg:#FFF0CF; --info:#1F5C99; --info-bg:#E4ECF8;
+  --ok:#1F7A4D; --ok-bg:#E1F2E9; --err:#B3261E; --err-bg:#FCE8E6; --flag:#8A5A00; --flag-bg:#FFF0CF; --info:#1F5C99; --info-bg:#E4ECF8;
   --glow:rgba(255,182,39,.16); --nav-bg:rgba(253,252,249,.92); --shadow:rgba(30,39,97,.12);
   color-scheme:light;
 }
@@ -387,6 +387,64 @@ main:focus{outline:none}
 .mailbox{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; border:1px solid var(--line); border-radius:14px; background:var(--panel); padding:8px 8px 8px 18px; max-width:100%}
 .mailbox code{font-family:var(--font-body); font-size:18px; font-weight:600; user-select:all; overflow-wrap:anywhere}
 .copy-msg{font-size:15px; color:var(--ok); min-height:24px}
+.mail-alt{color:var(--muted); font-size:15px; margin-top:10px}
+
+/* Inquiry form */
+.inquiry-card{width:100%; max-width:760px; text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:clamp(20px, 4vw, 36px); margin-top:14px}
+.inquiry-card h3{font-family:var(--font-display); font-weight:500; font-size:clamp(24px, 3vw, 30px); line-height:1.15; letter-spacing:-.01em}
+.form-note{color:var(--muted); font-size:15px; margin-top:6px}
+.inquiry{display:grid; gap:26px; margin-top:22px}
+.inquiry fieldset{border:0; margin:0; padding:0; min-width:0}
+.inquiry legend{font-weight:600; font-size:16px; padding:0; margin-bottom:10px}
+.group{display:grid; gap:18px; padding-top:22px; border-top:1px solid var(--line-soft)}
+.group > legend{float:left; width:100%; font-family:var(--font-display); font-weight:500; font-size:21px; margin-bottom:0}
+.group > legend + *{clear:both}
+.fields{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px}
+.field{display:grid; gap:6px; min-width:0; align-content:start}
+.field.wide{grid-column:1 / -1}
+@media (max-width:640px){ .fields{grid-template-columns:minmax(0,1fr)} }
+.field label{font-weight:600; font-size:15px}
+.opt-tag{font-weight:400; color:var(--muted)}
+.hint{color:var(--muted); font-size:14px; line-height:1.5}
+.inquiry input[type="text"], .inquiry input[type="email"], .inquiry input[type="tel"], .inquiry input[type="url"], .inquiry select, .inquiry textarea{
+  width:100%; min-height:46px; padding:10px 12px; font:16px/1.4 var(--font-body); color:var(--fg); background:var(--bg); border:1px solid var(--ctl); border-radius:10px}
+.inquiry textarea{min-height:110px; resize:vertical}
+.inquiry select{appearance:none; -webkit-appearance:none; padding-right:40px; cursor:pointer;
+  background-image:linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size:6px 6px; background-repeat:no-repeat}
+.inquiry input:hover, .inquiry select:hover, .inquiry textarea:hover{border-color:var(--muted)}
+.inquiry input:focus-visible, .inquiry select:focus-visible, .inquiry textarea:focus-visible{outline:3px solid var(--focus); outline-offset:1px; border-radius:10px}
+.inquiry [aria-invalid="true"]{border-color:var(--err); border-width:2px}
+.choices{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px}
+@media (max-width:560px){ .choices{grid-template-columns:minmax(0,1fr)} }
+.choice{display:flex; gap:12px; align-items:flex-start; min-height:48px; padding:12px 14px; border:1px solid var(--ctl); border-radius:12px; cursor:pointer; background:var(--bg)}
+.choice:hover{border-color:var(--muted)}
+.choice:has(input:checked){border-color:var(--focus); box-shadow:inset 0 0 0 1px var(--focus); background:var(--panel-2)}
+.choice:has(input:focus-visible){outline:3px solid var(--focus); outline-offset:2px}
+.choice:has([aria-invalid="true"]){border-color:var(--err); border-width:2px}
+.btn[aria-disabled="true"]{opacity:.75; cursor:progress}
+.choice input{width:20px; height:20px; margin:2px 0 0; flex:none; accent-color:var(--focus); cursor:pointer}
+.choice input:focus-visible{outline:none}
+.choice b{display:block; font-weight:600}
+.choice small{display:block; color:var(--muted); font-size:14px; line-height:1.45; margin-top:2px}
+.field-err{color:var(--err); font-size:14px; font-weight:600}
+.field-err:empty{display:none}
+.field-err::before{content:"Error: "}
+.err-summary{border:2px solid var(--err); background:var(--err-bg); border-radius:12px; padding:16px 18px}
+.err-summary h4{margin:0 0 8px; font-size:17px}
+.err-summary ul{padding-left:20px; display:grid; gap:4px}
+.err-summary a{color:var(--fg); font-weight:600; text-underline-offset:3px}
+.form-foot{display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px}
+.form-foot .btn{min-width:170px}
+.form-privacy{color:var(--muted); font-size:14px; flex:1 1 260px; min-width:0}
+.form-status{font-size:15px; font-weight:600; min-height:24px; margin-top:-14px}
+.form-status.bad{color:var(--err)}
+.hp{position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden}
+.form-done{display:none; border:1px solid var(--ok); background:var(--ok-bg); border-radius:14px; padding:20px 22px; margin-top:18px}
+.form-done.show, .form-done:target{display:block}
+.form-done h4{margin:0 0 6px; font-size:19px; font-family:var(--font-display); font-weight:500}
+.form-done.bad{border-color:var(--err); background:var(--err-bg)}
+.form-done p{color:var(--fg)}
 
 /* Footer */
 footer{border-top:1px solid var(--line-soft); padding-block:28px}
@@ -400,6 +458,9 @@ footer a.plain{color:var(--muted); text-underline-offset:3px}
   .hero h1 .line2{background:none; color:CanvasText}
   .tab[aria-pressed="true"], .step-btn[aria-current="step"], .stg.now{outline:3px solid Highlight; outline-offset:2px}
   .btn, .tab, .step-btn{border:1px solid ButtonText}
+  .choice:has(input:checked){outline:3px solid Highlight; outline-offset:1px}
+  .inquiry [aria-invalid="true"], .err-summary{border-color:Mark}
+  .inquiry select{appearance:auto; -webkit-appearance:auto; background-image:none; padding-right:12px}
   .marquee{-webkit-mask-image:none; mask-image:none}
 }
 </style>
@@ -794,10 +855,154 @@ footer a.plain{color:var(--muted); text-underline-offset:3px}
     <div class="wrap">
       <p class="eyebrow">Get in touch</p>
       <h2 id="contact-title">Your next AI project or hire is one conversation away.</h2>
-      <p class="lede">Tell us which process eats the most hours, which AI idea you want to test, or which role you need to fill. We’ll come back with how we’d measure it, what a pilot would look like, or who we’d put on your team.</p>
+      <p class="lede">Tell us which process eats the most hours, which AI idea you want to test, or which role you need to fill. We’ll come back with how we’d measure it, what a pilot would look like, or who we’d put on your team. Looking for consulting or staffing work? Tell us what you do.</p>
+
+      <div class="inquiry-card" id="inquiry">
+        <h3 id="inquiry-title">Send us an inquiry</h3>
+        <p class="form-note" id="inquiry-note">Every question is required unless it says optional.</p>
+
+        <div class="form-done" id="inquiry-sent" tabindex="-1">
+          <h4>Thanks, we got your inquiry.</h4>
+          <p id="inquiry-sent-msg">We read every inquiry and will reply by email.</p>
+        </div>
+        <div class="form-done bad" id="inquiry-failed" tabindex="-1">
+          <h4>Your inquiry didn’t go through.</h4>
+          <p>Please check your answers and try again in a few minutes.</p>
+        </div>
+
+        <form class="inquiry" id="inquiry-form" action="https://gsixwvqjxzequuhzifac.supabase.co/functions/v1/orchestrata-inquiry" method="post" novalidate aria-labelledby="inquiry-title" aria-describedby="inquiry-note">
+          <div class="err-summary" id="inquiry-errors" tabindex="-1" hidden>
+            <h4 id="inquiry-errors-title">Check these answers</h4>
+            <ul id="inquiry-errors-list"></ul>
+          </div>
+
+          <fieldset id="f-kind" aria-describedby="f-kind-err">
+            <legend>Are you hiring or looking for work?</legend>
+            <p class="field-err" id="f-kind-err"></p>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="kind" value="hire" id="f-kind-hire" required><span><b>I’m hiring</b><small>I want AI consulting or people for my team</small></span></label>
+              <label class="choice"><input type="radio" name="kind" value="work" id="f-kind-work"><span><b>I’m looking for work</b><small>I’m a consultant or candidate for consulting or staffing roles</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset id="f-interests" aria-describedby="f-interests-err">
+            <legend>Interested in <span class="opt-tag">(choose one or both)</span></legend>
+            <p class="field-err" id="f-interests-err"></p>
+            <div class="choices">
+              <label class="choice"><input type="checkbox" name="interests" value="consulting" id="f-int-consulting"><span><b>AI consulting</b><small>Agents, apps and AI strategy</small></span></label>
+              <label class="choice"><input type="checkbox" name="interests" value="staffing" id="f-int-staffing"><span><b>Staff augmentation</b><small>Analysts, engineers and project managers</small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="group" data-path="hire" id="g-hire">
+            <legend>About your organization</legend>
+            <div class="fields">
+              <div class="field">
+                <label for="f-organization">Organization name</label>
+                <input type="text" id="f-organization" name="organization" autocomplete="organization" maxlength="160" aria-describedby="f-organization-err">
+                <p class="field-err" id="f-organization-err"></p>
+              </div>
+              <div class="field">
+                <label for="f-org-type">Type of organization <span class="opt-tag">(optional)</span></label>
+                <select id="f-org-type" name="org_type">
+                  <option value="">Choose one</option>
+                  <option value="business">Business</option>
+                  <option value="ca_public">California public agency</option>
+                  <option value="public">Other public sector</option>
+                  <option value="nonprofit">Nonprofit</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-timeline">When do you want to start? <span class="opt-tag">(optional)</span></label>
+                <select id="f-timeline" name="timeline">
+                  <option value="">Choose one</option>
+                  <option value="now">As soon as possible</option>
+                  <option value="1_3_months">In 1 to 3 months</option>
+                  <option value="3_plus_months">3 months or more</option>
+                  <option value="exploring">Just exploring</option>
+                </select>
+              </div>
+              <div class="field wide">
+                <label for="f-needs">What do you need? <span class="opt-tag">(optional)</span></label>
+                <p class="hint" id="f-needs-hint">A process to automate, an AI idea to test, or the roles you need to fill.</p>
+                <textarea id="f-needs" name="needs" maxlength="1000" rows="3" aria-describedby="f-needs-hint"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="group" data-path="work" id="g-work">
+            <legend>About your work</legend>
+            <div class="fields">
+              <div class="field wide">
+                <label for="f-skills">Your role and core skills</label>
+                <p class="hint" id="f-skills-hint">For example: business analyst, 8 years, Salesforce and Power BI.</p>
+                <textarea id="f-skills" name="skills" maxlength="1000" rows="3" aria-describedby="f-skills-hint f-skills-err"></textarea>
+                <p class="field-err" id="f-skills-err"></p>
+              </div>
+              <div class="field">
+                <label for="f-profile">LinkedIn or portfolio link <span class="opt-tag">(optional)</span></label>
+                <input type="url" id="f-profile" name="profile_url" autocomplete="url" inputmode="url" maxlength="300" spellcheck="false" aria-describedby="f-profile-err">
+                <p class="field-err" id="f-profile-err"></p>
+              </div>
+              <div class="field">
+                <label for="f-availability">When can you start? <span class="opt-tag">(optional)</span></label>
+                <select id="f-availability" name="availability">
+                  <option value="">Choose one</option>
+                  <option value="now">Now</option>
+                  <option value="30_days">Within 30 days</option>
+                  <option value="later">Later</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-location">City and state <span class="opt-tag">(optional)</span></label>
+                <input type="text" id="f-location" name="location" maxlength="120">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Your contact details</legend>
+            <div class="fields">
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input type="text" id="f-name" name="name" autocomplete="name" maxlength="120" required aria-describedby="f-name-err">
+                <p class="field-err" id="f-name-err"></p>
+              </div>
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input type="email" id="f-email" name="email" autocomplete="email" maxlength="254" spellcheck="false" required aria-describedby="f-email-err">
+                <p class="field-err" id="f-email-err"></p>
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone <span class="opt-tag">(optional)</span></label>
+                <input type="tel" id="f-phone" name="phone" autocomplete="tel" maxlength="40" aria-describedby="f-phone-err">
+                <p class="field-err" id="f-phone-err"></p>
+              </div>
+              <div class="field wide">
+                <label for="f-message">Anything else? <span class="opt-tag">(optional)</span></label>
+                <textarea id="f-message" name="message" maxlength="4000" rows="4"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="hp" aria-hidden="true">
+            <label for="f-website">Leave this field empty</label>
+            <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" name="started_at" id="f-started">
+
+          <div class="form-foot">
+            <button class="btn btn-gold" type="submit" id="inquiry-submit">Send inquiry</button>
+            <p class="form-privacy">We use what you send only to reply to you. We never sell or share it.</p>
+          </div>
+          <p class="form-status" id="inquiry-status" role="status"></p>
+        </form>
+      </div>
+
+      <p class="mail-alt">Prefer email?</p>
       <div class="mailbox">
         <code id="email">sales@orchestrata.io</code>
-        <button class="btn btn-gold" type="button" id="copy">Copy email address</button>
+        <button class="btn btn-ghost" type="button" id="copy">Copy email address</button>
       </div>
       <p class="copy-msg" id="copy-msg" role="status"></p>
     </div>
@@ -1034,6 +1239,135 @@ footer a.plain{color:var(--muted); text-underline-offset:3px}
   });
 
   render(null);
+
+  // Inquiry form. Without JavaScript it is a plain form post; with it, it checks answers
+  // first, shows only the questions for the path chosen, and sends without leaving the page.
+  (function(){
+    var form = document.getElementById("inquiry-form");
+    if (!form || !window.fetch || !window.FormData) return;
+    var note = document.getElementById("inquiry-note"), sent = document.getElementById("inquiry-sent");
+    var summary = document.getElementById("inquiry-errors"), list = document.getElementById("inquiry-errors-list"), sumTitle = document.getElementById("inquiry-errors-title");
+    var statusEl = document.getElementById("inquiry-status"), submit = document.getElementById("inquiry-submit");
+    var groups = { hire: document.getElementById("g-hire"), work: document.getElementById("g-work") };
+    var tried = false, busy = false;
+    document.getElementById("f-started").value = String(Date.now());
+
+    var EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[A-Za-z]{2,}$/;
+    var PHONE = /^[+()0-9.\-\s]{7,30}(?:\s*(?:x|ext\.?)\s*\d{1,6})?$/i;
+    function kind(){ var k = form.querySelector('input[name="kind"]:checked'); return k ? k.value : ""; }
+    function validUrl(v){
+      try { var u = new URL(/^https?:\/\//i.test(v) ? v : "https://" + v); return (u.protocol === "https:" || u.protocol === "http:") && u.hostname.indexOf(".") > 0; }
+      catch (err){ return false; }
+    }
+
+    // In page order, so the error summary lists problems top to bottom.
+    var checks = [
+      { id:"f-kind", focus:"f-kind-hire", field:"kind", test:function(){ return kind() ? "" : "Choose whether you’re hiring or looking for work"; } },
+      { id:"f-interests", focus:"f-int-consulting", field:"interests", test:function(){ return form.querySelector('input[name="interests"]:checked') ? "" : "Choose AI consulting, staff augmentation or both"; } },
+      { id:"f-organization", when:"hire", field:"organization", test:function(v){ return v ? "" : "Enter your organization’s name"; } },
+      { id:"f-skills", when:"work", field:"skills", test:function(v){ return v ? "" : "Tell us your role and core skills"; } },
+      { id:"f-profile", when:"work", field:"profile_url", test:function(v){ return !v || validUrl(v) ? "" : "Enter a web address like linkedin.com/in/yourname, or leave it blank"; } },
+      { id:"f-name", field:"name", test:function(v){ return v ? "" : "Enter your name"; } },
+      { id:"f-email", field:"email", test:function(v){ return !v ? "Enter your email address" : EMAIL.test(v) ? "" : "Enter an email address like name@example.com"; } },
+      { id:"f-phone", field:"phone", test:function(v){ return !v || (PHONE.test(v) && v.replace(/\D/g, "").length >= 7) ? "" : "Enter a phone number like (310) 555-0100, or leave it blank"; } }
+    ];
+
+    function showPath(){
+      var k = kind();
+      Object.keys(groups).forEach(function(key){ groups[key].hidden = key !== k; groups[key].disabled = key !== k; });
+      document.getElementById("f-organization").required = k === "hire";
+      document.getElementById("f-skills").required = k === "work";
+    }
+
+    function setError(c, msg){
+      var el = document.getElementById(c.id);
+      document.getElementById(c.id + "-err").textContent = msg;
+      var targets = el.tagName === "FIELDSET" ? el.querySelectorAll("input") : [el];
+      Array.prototype.forEach.call(targets, function(t){ if (msg) t.setAttribute("aria-invalid", "true"); else t.removeAttribute("aria-invalid"); });
+    }
+
+    function validate(){
+      var k = kind(), errors = [];
+      checks.forEach(function(c){
+        var el = document.getElementById(c.id), msg = "";
+        if (!c.when || c.when === k) msg = c.test(el.tagName === "FIELDSET" ? "" : el.value.trim());
+        setError(c, msg);
+        if (msg) errors.push({ c:c, msg:msg });
+      });
+      return errors;
+    }
+
+    function showSummary(errors, moveFocus){
+      if (!errors.length){ summary.hidden = true; return; }
+      list.innerHTML = "";
+      errors.forEach(function(e){
+        var li = document.createElement("li"), a = document.createElement("a");
+        a.href = "#" + (e.c.focus || e.c.id); a.setAttribute("data-target", e.c.focus || e.c.id); a.textContent = e.msg;
+        li.appendChild(a); list.appendChild(li);
+      });
+      sumTitle.textContent = errors.length === 1 ? "Check this answer" : "Check these " + errors.length + " answers";
+      summary.hidden = false;
+      if (moveFocus) summary.focus();
+    }
+
+    function setStatus(msg, bad){ statusEl.textContent = msg; statusEl.classList.toggle("bad", !!bad); }
+    function idle(){ busy = false; submit.removeAttribute("aria-disabled"); submit.textContent = "Send inquiry"; }
+
+    list.addEventListener("click", function(e){
+      var a = e.target.closest("a");
+      if (!a) return;
+      e.preventDefault();
+      document.getElementById(a.getAttribute("data-target")).focus();
+    });
+
+    form.addEventListener("change", function(e){ if (e.target.name === "kind") showPath(); });
+    ["input", "change"].forEach(function(type){
+      form.addEventListener(type, function(){ if (tried && !summary.hidden) showSummary(validate(), false); });
+    });
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      if (busy) return;
+      tried = true;
+      setStatus("", false);
+      var errors = validate();
+      if (errors.length){ showSummary(errors, true); return; }
+      summary.hidden = true;
+
+      var fd = new FormData(form), body = {};
+      fd.forEach(function(v, key){ if (key !== "interests") body[key] = typeof v === "string" ? v.trim() : v; });
+      body.interests = fd.getAll("interests");
+
+      busy = true; submit.setAttribute("aria-disabled", "true"); submit.textContent = "Sending…";
+      setStatus("Sending your inquiry…", false);
+      fetch(form.action, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) })
+        .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { status:r.status, body:j }; }); })
+        .then(function(res){
+          if (res.status === 200 && res.body.ok){
+            document.getElementById("inquiry-sent-msg").textContent = "We read every inquiry and will reply to " + body.email + ".";
+            form.hidden = true; note.hidden = true;
+            sent.classList.add("show"); sent.focus();
+            return;
+          }
+          idle();
+          if (res.status === 400 && res.body.fields && res.body.fields.length){
+            var fromServer = [];
+            checks.forEach(function(c){
+              if (res.body.fields.indexOf(c.field) < 0) return;
+              var el = document.getElementById(c.id), msg = c.test(el.tagName === "FIELDSET" ? "" : el.value.trim()) || "Check this answer";
+              setError(c, msg); fromServer.push({ c:c, msg:msg });
+            });
+            if (fromServer.length){ showSummary(fromServer, true); return; }
+          }
+          setStatus(res.status === 429 ? "Too many tries from this connection. Please wait an hour and try again." : "Your inquiry didn’t send. Please try again in a few minutes.", true);
+        }, function(){
+          idle();
+          setStatus("Your inquiry didn’t send. Check your connection and try again.", true);
+        });
+    });
+
+    showPath();
+  })();
 })();
 </script>
 </body>
