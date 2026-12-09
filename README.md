@@ -6,7 +6,11 @@ Plain HTML and CSS, no build step. Edit the files and push to `main`; Pages rede
 
 | Path | Page |
 |---|---|
-| `index.html` | One-page site: services, sample agent-team demo, selected work (Advertiz.ai, FlightLine), FAQ, accessibility statement |
+| `index.html` | Home: the two paths (small business, organizations), sample agent-team demo, selected work, FAQ, inquiry form, accessibility statement |
+| `small-business/index.html` | Advertiz.ai's six products for small businesses, sample home screen, how setup works, owner FAQ |
+| `organizations/index.html` | AI consulting and agent builds, workflow automation with UserTasks, staff augmentation, how engagements run, FAQ |
+| `assets/site.css` | Styles shared by every page |
+| `assets/site.js` | Theme, menu, demo, marquee and form script shared by every page (each part runs only if its section is on the page) |
 | `404.html` | Not-found page |
 | `icon.svg` | Browser tab icon |
 | `.nojekyll` | Tells Pages to serve the files as they are |
@@ -15,17 +19,19 @@ Plain HTML and CSS, no build step. Edit the files and push to `main`; Pages rede
 
 ## Inquiry form
 
-The form in the Contact section takes two kinds of inquiry: people **hiring** (AI consulting, staff augmentation or both) and people **looking for work** (consultants and candidates). It posts to the `orchestrata-inquiry` Edge Function in the **Orchestrata** Supabase project (`gsixwvqjxzequuhzifac`, separate from FlightLine), which checks the answers, rate-limits by salted IP hash, and saves each one to the `orchestrata_inquiries` table. Read them in the Supabase dashboard under Table Editor; the `status` column (`new`, `replied`, `closed`, `spam`) is there to track follow-up.
+The form in the Contact section on the home page takes three kinds of inquiry: **small business** owners (which Advertiz.ai products they want, business name and type), organizations **hiring** (AI consulting, workflow automation, staff augmentation) and people **looking for work** (consultants and candidates). Links can preselect the path with `/?for=small-business#contact`, `/?for=organization#contact` or `/?for=work#contact`; the small business and organizations pages use these. It posts to the `orchestrata-inquiry` Edge Function in the **Orchestrata** Supabase project (`gsixwvqjxzequuhzifac`, separate from FlightLine), which checks the answers, rate-limits by salted IP hash, and saves each one to the `orchestrata_inquiries` table. Read them in the Supabase dashboard under Table Editor; the `status` column (`new`, `replied`, `closed`, `spam`) is there to track follow-up.
 
 It works without JavaScript too: the browser posts the form and the function redirects back to `#inquiry-sent` or `#inquiry-failed`.
 
 To set it up in a Supabase project:
 
-1. Run `supabase/migrations/20261206000000_orchestrata_inquiries.sql`.
+1. Run the files in `supabase/migrations/` in order (the second adds the small business path).
 2. Deploy `supabase/functions/orchestrata-inquiry` with JWT verification off (it's a public form).
 3. Optional: set the secret `INQUIRY_SALT` to a long random string (without it, the project's service role key salts the IP hashes).
 4. Optional email for each new inquiry: set `RESEND_API_KEY`, `INQUIRY_NOTIFY_TO` (comma-separated addresses) and `INQUIRY_FROM` (an address on a domain verified in Resend). Replies go straight to the person who wrote in.
 5. If the project changes, update the form's `action` in `index.html`.
+
+The function's list of interests per path (in `validate.ts`) must match the checkboxes in `index.html` and the check constraint in the migrations; change all three together.
 
 Built to Section 508 / WCAG 2.2 AA: skip link, visible focus that the sticky header never hides, 24px minimum targets, a keyboard-friendly small-screen menu, reduced-motion and forced-colors support, light and dark themes. Last reviewed December 2026.
 

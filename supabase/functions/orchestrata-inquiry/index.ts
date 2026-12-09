@@ -1,7 +1,8 @@
 // orchestrata-inquiry: the inquiry form on orchestrata.io.
 //
 // Request  POST from the website, JSON or a plain form post:
-//          { kind: "hire" | "work", interests: ["consulting" | "staffing"], name, email, phone?,
+//          { kind: "smb" | "hire" | "work", interests: [...], name, email, phone?,
+//            business_name, business_type?, business_needs?             (kind "smb")
 //            organization, org_type?, needs?, timeline?              (kind "hire")
 //            skills, profile_url?, availability?, location?          (kind "work")
 //            message?, website (honeypot, must be empty), started_at (ms) }
@@ -102,7 +103,7 @@ Deno.serve(async (req) => {
   const q = verdict.inquiry;
   const { data, error } = await supabase.from("orchestrata_inquiries").insert({
     kind: q.kind, interests: q.interests, name: q.name, email: q.email, phone: q.phone,
-    organization: q.organization, org_type: q.orgType, needs: q.needs, timeline: q.timeline,
+    organization: q.organization, org_type: q.orgType, business_type: q.businessType, needs: q.needs, timeline: q.timeline,
     skills: q.skills, profile_url: q.profileUrl, availability: q.availability, location: q.location,
     message: q.message,
   }).select("id").single();

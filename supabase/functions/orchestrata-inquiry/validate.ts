@@ -1,6 +1,6 @@
 // Pure checks for an orchestrata.io inquiry. No I/O.
 
-export type Kind = "hire" | "work";
+export type Kind = "hire" | "work" | "smb";
 
 export interface Inquiry {
   kind: Kind;
@@ -10,6 +10,7 @@ export interface Inquiry {
   phone: string | null;
   organization: string | null;
   orgType: string | null;
+  businessType: string | null;
   needs: string | null;
   timeline: string | null;
   skills: string | null;
@@ -21,7 +22,8 @@ export interface Inquiry {
 
 export type Field =
   | "kind" | "interests" | "name" | "email" | "phone" | "organization" | "org_type" | "needs"
-  | "timeline" | "skills" | "profile_url" | "availability" | "location" | "message";
+  | "timeline" | "skills" | "profile_url" | "availability" | "location" | "message"
+  | "business_name" | "business_type" | "business_needs";
 
 export type Verdict =
   | { kind: "accept"; inquiry: Inquiry }
@@ -32,7 +34,14 @@ export type Verdict =
 /** Forms sent faster than this after the page loaded are treated as bots. */
 export const MIN_FILL_MS = 3_000;
 
-const INTERESTS = ["consulting", "staffing"];
+/** What each path can ask about. Small businesses pick Advertiz.ai products. */
+const INTERESTS: Record<Kind, string[]> = {
+  smb: ["messages", "bookings", "reviews", "social", "store", "payments"],
+  hire: ["consulting", "workflows", "staffing"],
+  work: ["consulting", "staffing"],
+};
+const ALL_INTERESTS = [...new Set(Object.values(INTERESTS).flat())];
+const BUSINESS_TYPES = ["salon_spa", "nails_lash", "barber", "fitness", "restaurant", "retail", "other"];
 const ORG_TYPES = ["business", "ca_public", "public", "nonprofit"];
 const TIMELINES = ["now", "1_3_months", "3_plus_months", "exploring"];
 const AVAILABILITY = ["now", "30_days", "later"];
@@ -62,11 +71,15 @@ export function checkInquiry(fields: Record<string, unknown>, nowMs: number): Ve
   const bad: Field[] = [];
 
   const kind = line("kind");
-  if (kind !== "hire" && kind !== "work") bad.push("kind");
+  const kindOk = kind === "hire" || kind === "work" || kind === "smb";
+  if (!kindOk) bad.push("kind");
 
+  // A plain form post (no JavaScript) shows every option, so keep only the ones that fit the path.
   const rawInterests = Array.isArray(fields.interests) ? fields.interests : [fields.interests];
-  const interests = [...new Set(rawInterests.filter((v): v is string => typeof v === "string").map((v) => v.trim()))];
-  if (interests.length === 0 || interests.some((v) => !INTERESTS.includes(v))) bad.push("interests");
+  const allowed = kindOk ? INTERESTS[kind as Kind] : ALL_INTERESTS;
+  const interests = [...new Set(rawInterests.filter((v): v is string => typeof v === "string").map((v) => v.trim()))]
+    .filter((v) => allowed.includes(v));
+  if (interests.length === 0) bad.push("interests");
 
   const name = line("name");
   if (name.length < 1 || name.length > 120) bad.push("name");
@@ -82,10 +95,18 @@ export function checkInquiry(fields: Record<string, unknown>, nowMs: number): Ve
 
   // Each path keeps only its own fields; anything sent for the other path is ignored.
   let organization: string | null = null, orgType: string | null = null, needs: string | null = null;
+  let businessType: string | null = null;
   let timeline: string | null = null, skills: string | null = null, profileUrl: string | null = null;
   let availability: string | null = null, location: string | null = null;
 
-  if (kind === "hire") {
+  if (kind === "smb") {
+    organization = line("business_name");
+    if (organization.length < 1 || organization.length > 160) bad.push("business_name");
+    const bt = oneOf("business_type", BUSINESS_TYPES);
+    if (bt === undefined) bad.push("business_type"); else businessType = bt;
+    needs = block("business_needs") || null;
+    if (needs && needs.length > 1_000) bad.push("business_needs");
+  } else if (kind === "hire") {
     organization = line("organization");
     if (organization.length < 1 || organization.length > 160) bad.push("organization");
     const ot = oneOf("org_type", ORG_TYPES);
@@ -109,7 +130,7 @@ export function checkInquiry(fields: Record<string, unknown>, nowMs: number): Ve
   return {
     kind: "accept",
     inquiry: {
-      kind: kind as Kind, interests, name, email, phone: phone || null, organization, orgType, needs, timeline,
+      kind: kind as Kind, interests, name, email, phone: phone || null, organization, orgType, businessType, needs, timeline,
       skills, profileUrl, availability, location, message: message || null,
     },
   };
@@ -142,7 +163,14 @@ export async function hashIP(ip: string, salt: string): Promise<string> {
 }
 
 const LABELS: Record<string, Record<string, string>> = {
-  interests: { consulting: "AI consulting", staffing: "Staff augmentation" },
+  interests: {
+    consulting: "AI consulting", staffing: "Staff augmentation", workflows: "Workflow automation",
+    messages: "Messages", bookings: "Bookings", reviews: "Reviews", social: "Social posts", store: "Store assistant", payments: "Payments",
+  },
+  business_type: {
+    salon_spa: "Salon, spa or massage", nails_lash: "Nails, lash or brow", barber: "Barbershop", fitness: "Fitness or yoga studio",
+    restaurant: "Restaurant or café", retail: "Retail shop", other: "Other",
+  },
   org_type: { business: "Business", ca_public: "California public agency", public: "Other public sector", nonprofit: "Nonprofit" },
   timeline: { now: "As soon as possible", "1_3_months": "In 1 to 3 months", "3_plus_months": "3 months or more", exploring: "Just exploring" },
   availability: { now: "Now", "30_days": "Within 30 days", later: "Later" },
@@ -150,16 +178,24 @@ const LABELS: Record<string, Record<string, string>> = {
 
 /** Plain-text notification email for a stored inquiry. */
 export function notificationEmail(id: number, q: Inquiry): { subject: string; text: string } {
-  const want = q.interests.map((i) => LABELS.interests[i] ?? i).join(" and ");
-  const subject = q.kind === "hire"
+  const want = q.interests.map((i) => LABELS.interests[i] ?? i).join(", ");
+  const subject = q.kind === "smb"
+    ? `New small business: ${q.name}, ${q.organization} (${want})`
+    : q.kind === "hire"
     ? `New inquiry: ${q.name}, ${q.organization} (${want})`
     : `New candidate: ${q.name} (${want})`;
   const rows: [string, string | null][] = [
-    ["Looking for", q.kind === "hire" ? `${want} for their organization` : `${want} work`],
+    ["Looking for", q.kind === "smb" ? want : q.kind === "hire" ? `${want} for their organization` : `${want} work`],
     ["Name", q.name],
     ["Email", q.email],
     ["Phone", q.phone],
-    ...(q.kind === "hire"
+    ...(q.kind === "smb"
+      ? [
+        ["Business", q.organization],
+        ["Type", q.businessType ? LABELS.business_type[q.businessType] : null],
+        ["What would help most", q.needs],
+      ] as [string, string | null][]
+      : q.kind === "hire"
       ? [
         ["Organization", q.organization],
         ["Type", q.orgType ? LABELS.org_type[q.orgType] : null],
