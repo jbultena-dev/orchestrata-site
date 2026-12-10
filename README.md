@@ -2,7 +2,7 @@
 
 The Orchestrata website, served by GitHub Pages. It lives at <https://orchestrata.io>.
 
-Plain HTML and CSS, no build step. Edit the files and push to `main`; Pages redeploys in a minute or two.
+Plain HTML and CSS, no build step. Edit the files and push to `main`; Pages redeploys in a minute or two. When you change `assets/site.css` or `assets/site.js`, bump the `?v=` number where every page links them, so browsers don't keep the old copy for up to 10 minutes.
 
 | Path | Page |
 |---|---|
