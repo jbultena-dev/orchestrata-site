@@ -333,9 +333,25 @@
         });
     });
 
-    // Links from the other pages say which path to open: /?for=small-business#contact
-    var pre = { "small-business":"f-kind-smb", "organization":"f-kind-hire", "work":"f-kind-work" }[new URLSearchParams(location.search).get("for")];
-    if (pre && !kind()) document.getElementById(pre).checked = true;
-    showPath();
+    // Links say which path to open. From another page: /?for=small-business&type=restaurant#contact.
+    // On this page: <a href="#contact" data-for="small-business" data-type="restaurant" data-want="store">.
+    var kinds = { "small-business":"f-kind-smb", "organization":"f-kind-hire", "work":"f-kind-work" };
+    var bizType = document.getElementById("f-biz-type");
+    function preselect(forVal, typeVal, wantVal, force){
+      var id = kinds[forVal];
+      if (id && (force || !kind())) document.getElementById(id).checked = true;
+      if (bizType && typeVal && /^[a-z_]+$/.test(typeVal) && bizType.querySelector('option[value="' + typeVal + '"]') && (force || !bizType.value)) bizType.value = typeVal;
+      showPath();
+      if (wantVal && /^[a-z]+$/.test(wantVal)){
+        var box = document.getElementById("f-int-" + wantVal);
+        if (box && !box.disabled) box.checked = true;
+      }
+    }
+    var params = new URLSearchParams(location.search);
+    preselect(params.get("for"), params.get("type"), params.get("want"), false);
+    document.addEventListener("click", function(e){
+      var a = e.target.closest ? e.target.closest("a[data-for]") : null;
+      if (a) preselect(a.getAttribute("data-for"), a.getAttribute("data-type"), a.getAttribute("data-want"), true);
+    });
   })();
 })();

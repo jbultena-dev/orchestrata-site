@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Small business · Orchestrata</title>
+<title>Apps for small business · Orchestrata</title>
 <meta name="description" content="Messages, bookings, reviews, social posts and your store’s numbers on one platform, Advertiz.ai, set up for you by Orchestrata.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -23,9 +23,10 @@
     <nav class="main-nav" aria-label="Main">
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
       <ul class="nav-links" id="nav-menu">
-        <li><a href="/small-business/" aria-current="page">Small business</a></li>
+        <li><a href="/small-business/" aria-current="page">Apps</a></li>
+        <li><a href="/#industries">Industries</a></li>
+        <li><a href="/#pricing">Pricing</a></li>
         <li><a href="/organizations/">Organizations</a></li>
-        <li><a href="/#work">Work</a></li>
         <li><a href="/#faq">FAQ</a></li>
         <li class="nav-contact"><a href="/#contact">Contact us</a></li>
       </ul>
@@ -37,15 +38,15 @@
 <main id="main" tabindex="-1">
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="wrap">
-      <p class="pill"><b>NEW</b>For small businesses, powered by Advertiz.ai</p>
-      <h1 id="hero-title">Run your business <span class="line2">from one place.</span></h1>
-      <p class="lede">Messages, bookings, reviews, social posts and your store’s numbers on one platform, set up for you by Orchestrata. Start with what you need and add the rest when you’re ready.</p>
+      <p class="pill"><b>APPS</b>Advertiz.ai, set up by Orchestrata</p>
+      <h1 id="hero-title">Six apps. <span class="line2">One login.</span></h1>
+      <p class="lede">What each app does and what it replaces. Start with the one you need most, add the rest when you’re ready, and let Orchestrata set it up for you.</p>
       <div class="hero-ctas">
         <a class="btn btn-gold" href="/?for=small-business#contact">Get set up</a>
-        <a class="btn btn-ghost" href="#products">See the six products</a>
+        <a class="btn btn-ghost" href="/#pricing">See pricing</a>
       </div>
       <ul class="assurances" aria-label="Commitments">
-        <li>Start with one product</li>
+        <li>Start with one app</li>
         <li>Keep your point of sale</li>
         <li>We set it up and train your team</li>
       </ul>
@@ -55,17 +56,17 @@
   <section class="section" id="products" aria-labelledby="products-title">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Six products, one login</p>
+        <p class="eyebrow">Six apps, one login</p>
         <h2 id="products-title">Pick what you need. Add the rest later.</h2>
         <p>Built for service businesses like salons, spas, massage and nail studios, barbershops and fitness studios. Restaurants and shops use it too.</p>
       </div>
       <ul class="cases">
-        <li class="case"><p class="tag">Messages</p><h3>Every customer message in one list</h3><p>Texts, Instagram, Facebook, LinkedIn and email side by side, with replies drafted for you to send.</p><span class="who">Replaces checking five apps</span></li>
-        <li class="case"><p class="tag">Bookings</p><h3>A calendar that fills itself</h3><p>An online booking page with your services, staff and hours, plus reminder texts and one-tap rebooking.</p><span class="who">Replaces phone tag and booking apps that charge per new client</span></li>
-        <li class="case"><p class="tag">Reviews</p><h3>More reviews, every one answered</h3><p>Every customer gets the same short review request after their visit, and a reply is drafted for each review.</p><span class="who">Replaces chasing reviews site by site</span></li>
-        <li class="case"><p class="tag">Social posts</p><h3>Post every week in minutes</h3><p>Plan, design and schedule posts for Instagram, Facebook and more. Comments land in your messages.</p><span class="who">Replaces posting only when you remember</span></li>
-        <li class="case"><p class="tag">Store assistant</p><h3>Your numbers every morning</h3><p>Connects to Clover, Square, Lightspeed and other point-of-sale systems for a morning briefing, a reorder list and cash drawer checks.</p><span class="who">Replaces end-of-day spreadsheets</span></li>
-        <li class="case"><p class="tag">Payments<span class="soon">Coming soon</span></p><h3>Cards, deposits and gift cards</h3><p>Take payments inside bookings and checkout through our payments partner, with fees shown up front.</p><span class="who">Replaces a separate card reader account</span></li>
+        <li class="case" id="messages"><p class="tag">Messages</p><h3>Every customer message in one list</h3><p>Texts, Instagram, Facebook, LinkedIn and email side by side, with replies drafted for you to send.</p><span class="who">Replaces checking five apps</span></li>
+        <li class="case" id="bookings"><p class="tag">Bookings</p><h3>A calendar that fills itself</h3><p>An online booking page with your services, staff and hours, plus reminder texts and one-tap rebooking.</p><span class="who">Replaces phone tag and booking apps that charge per new client</span></li>
+        <li class="case" id="reviews"><p class="tag">Reviews</p><h3>More reviews, every one answered</h3><p>Every customer gets the same short review request after their visit, and a reply is drafted for each review.</p><span class="who">Replaces chasing reviews site by site</span></li>
+        <li class="case" id="social"><p class="tag">Social posts</p><h3>Post every week in minutes</h3><p>Plan, design and schedule posts for Instagram, Facebook and more. Comments land in your messages.</p><span class="who">Replaces posting only when you remember</span></li>
+        <li class="case" id="store"><p class="tag">Store assistant</p><h3>Your numbers every morning</h3><p>Connects to Clover, Square, Lightspeed and other point-of-sale systems for a morning briefing, a reorder list and cash drawer checks.</p><p class="case-price">$99.99 a month</p><span class="who">Replaces end-of-day spreadsheets</span></li>
+        <li class="case" id="payments"><p class="tag">Payments<span class="soon">Coming soon</span></p><h3>Cards, deposits and gift cards</h3><p>Take payments inside bookings and checkout through our payments partner, with fees shown up front.</p><span class="who">Replaces a separate card reader account</span></li>
       </ul>
       <p class="partner-note">Advertiz.ai is provided by Kleyo LLC. Orchestrata is its sales and implementation partner.</p>
     </div>
@@ -78,7 +79,7 @@
         <h2 id="see-title">See what needs you, and nothing else.</h2>
         <p>Open Advertiz.ai and the home screen shows what needs you today: new messages with replies drafted, new reviews and today’s bookings. Everything else is one tap away.</p>
         <ul class="see-list">
-          <li>A short menu with only the products you use</li>
+          <li>A short menu with only the apps you use</li>
           <li>Works on your phone and your computer</li>
           <li>A person approves what the AI sends</li>
         </ul>
@@ -103,9 +104,9 @@
         <p>You don’t have to figure out software on a Sunday night. We set it up with you and stay on call.</p>
       </div>
       <ol class="phases">
-        <li class="phase"><span class="n">Step 1</span><h3>Pick what you need</h3><p>A short call to see what’s costing you time and customers, and which products to start with.</p></li>
+        <li class="phase"><span class="n">Step 1</span><h3>Pick what you need</h3><p>A short call to see what’s costing you time and customers, and which app to start with.</p></li>
         <li class="phase"><span class="n">Step 2</span><h3>We set it up and train you</h3><p>We connect your accounts, add your services, staff and hours, and walk your team through it.</p></li>
-        <li class="phase"><span class="n">Step 3</span><h3>We check in every month</h3><p>We tune what the AI drafts, answer questions and add products when you’re ready.</p></li>
+        <li class="phase"><span class="n">Step 3</span><h3>We check in every month</h3><p>We tune what the AI drafts, answer questions and add apps when you’re ready.</p></li>
       </ol>
     </div>
   </section>
@@ -118,8 +119,8 @@
       </div>
       <div class="faq">
         <details><summary>Do I have to switch my point of sale?</summary><p>No. The store assistant connects to Clover, Square, Lightspeed and other point-of-sale systems and only reads your numbers. Charges and refunds still happen in your point of sale.</p></details>
-        <details><summary>Can I start with just one product?</summary><p>Yes. Many owners start with Messages or Reviews and add the rest later. Each product adds one item to your menu.</p></details>
-        <details><summary>What does it cost?</summary><p>It depends on the products you choose. Tell us what you need and we’ll send current pricing.</p></details>
+        <details><summary>Can I start with just one app?</summary><p>Yes. Many owners start with the store assistant, Messages or Reviews and add the rest later. Each app adds one item to your menu.</p></details>
+        <details><summary>What does it cost?</summary><p>The store assistant is $99.99 a month. Pricing for Messages, Bookings, Reviews and Social posts is being finalized, and we quote it on your first call, before you sign anything.</p></details>
         <details><summary>Does the AI send messages on its own?</summary><p>AI drafts replies, posts and review responses. You decide what goes out.</p></details>
         <details><summary>Is it only for salons and spas?</summary><p>No. It’s built with service businesses in mind, and restaurants, cafés and shops use it too, especially Messages, Reviews and the store assistant.</p></details>
         <details><summary>Who helps me if something isn’t working?</summary><p>We do. Orchestrata sets up your account and is your first call for help.</p></details>
@@ -133,7 +134,7 @@
         <div>
           <p class="eyebrow">Next step</p>
           <h2 id="next-title">Tell us about your business.</h2>
-          <p class="body">We’ll recommend what to set up first and send current pricing.</p>
+          <p class="body">We’ll recommend which app to start with and quote the rest.</p>
         </div>
         <div class="band-cta">
           <a class="btn btn-gold" href="/?for=small-business#contact">Get set up</a>
@@ -154,6 +155,6 @@
   </div>
 </footer>
 
-<script src="/assets/site.js?v=2"></script>
+<script src="/assets/site.js?v=3"></script>
 </body>
 </html>

@@ -6,9 +6,9 @@ Plain HTML and CSS, no build step. Edit the files and push to `main`; Pages rede
 
 | Path | Page |
 |---|---|
-| `index.html` | Home: the two paths (small business, organizations), sample agent-team demo, selected work, FAQ, inquiry form, accessibility statement |
-| `small-business/index.html` | Advertiz.ai's six products for small businesses, sample home screen, how setup works, owner FAQ |
-| `organizations/index.html` | AI consulting and agent builds, workflow automation with UserTasks, staff augmentation, how engagements run, FAQ |
+| `index.html` | Home, built for small shops: hero with the $99.99 store assistant price, app grid, with/without comparison, sample home screen, industries, pricing, setup steps, FAQ, organizations band, inquiry form, accessibility statement |
+| `small-business/index.html` | Apps page: each Advertiz.ai app in detail (`#messages`, `#bookings`, `#reviews`, `#social`, `#store`, `#payments`), setup steps, owner FAQ |
+| `organizations/index.html` | AI consulting and agent builds, the sample agent-team demo, workflow automation with UserTasks, staff augmentation, selected work (Advertiz.ai, FlightLine), FAQ |
 | `assets/site.css` | Styles shared by every page |
 | `assets/site.js` | Theme, menu, demo, marquee and form script shared by every page (each part runs only if its section is on the page) |
 | `404.html` | Not-found page |
@@ -19,7 +19,7 @@ Plain HTML and CSS, no build step. Edit the files and push to `main`; Pages rede
 
 ## Inquiry form
 
-The form in the Contact section on the home page takes three kinds of inquiry: **small business** owners (which Advertiz.ai products they want, business name and type), organizations **hiring** (AI consulting, workflow automation, staff augmentation) and people **looking for work** (consultants and candidates). Links can preselect the path with `/?for=small-business#contact`, `/?for=organization#contact` or `/?for=work#contact`; the small business and organizations pages use these. It posts to the `orchestrata-inquiry` Edge Function in the **Orchestrata** Supabase project (`gsixwvqjxzequuhzifac`, separate from FlightLine), which checks the answers, rate-limits by salted IP hash, and saves each one to the `orchestrata_inquiries` table. Read them in the Supabase dashboard under Table Editor; the `status` column (`new`, `replied`, `closed`, `spam`) is there to track follow-up.
+The form in the Contact section on the home page takes three kinds of inquiry: **small business** owners (which Advertiz.ai products they want, business name and type), organizations **hiring** (AI consulting, workflow automation, staff augmentation) and people **looking for work** (consultants and candidates). Links can preselect the path with `/?for=small-business#contact`, `/?for=organization#contact` or `/?for=work#contact`, plus `&type=restaurant` (a business type) and `&want=store` (an app). On the home page, links do the same with `data-for`, `data-type` and `data-want` attributes and `href="#contact"`. It posts to the `orchestrata-inquiry` Edge Function in the **Orchestrata** Supabase project (`gsixwvqjxzequuhzifac`, separate from FlightLine), which checks the answers, rate-limits by salted IP hash, and saves each one to the `orchestrata_inquiries` table. Read them in the Supabase dashboard under Table Editor; the `status` column (`new`, `replied`, `closed`, `spam`) is there to track follow-up.
 
 It works without JavaScript too: the browser posts the form and the function redirects back to `#inquiry-sent` or `#inquiry-failed`.
 

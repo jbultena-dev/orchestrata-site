@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -23,9 +23,10 @@
     <nav class="main-nav" aria-label="Main">
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
       <ul class="nav-links" id="nav-menu">
-        <li><a href="/small-business/">Small business</a></li>
+        <li><a href="/small-business/">Apps</a></li>
+        <li><a href="/#industries">Industries</a></li>
+        <li><a href="/#pricing">Pricing</a></li>
         <li><a href="/organizations/" aria-current="page">Organizations</a></li>
-        <li><a href="/#work">Work</a></li>
         <li><a href="/#faq">FAQ</a></li>
         <li class="nav-contact"><a href="/#contact">Contact us</a></li>
       </ul>
@@ -42,7 +43,7 @@
       <p class="lede">We find where AI earns its keep, build the agents and apps that do the work, move your forms and approvals onto a modern workflow platform, and staff your team with the people to run it. Agents research, sort and draft. Your people make every decision.</p>
       <div class="hero-ctas">
         <a class="btn btn-gold" href="/?for=organization#contact">Book a working session</a>
-        <a class="btn btn-ghost" href="/#demo">See an agent team work</a>
+        <a class="btn btn-ghost" href="#demo">See an agent team work</a>
       </div>
       <ul class="assurances" aria-label="Commitments">
         <li>Start with one use case</li>
@@ -81,7 +82,7 @@
             <li>iPhone and web apps</li>
             <li>Connections to your data and tools</li>
           </ul>
-          <a class="more" href="/#work">See our work</a>
+          <a class="more" href="#work">See our work</a>
         </li>
         <li class="svc">
           <p class="tag">Go-to-market</p>
@@ -92,8 +93,56 @@
             <li>Partner and referral programs</li>
             <li>Sales process and first customers</li>
           </ul>
-          <a class="more" href="/#demo">See an agent team work</a>
+          <a class="more" href="#demo">See an agent team work</a>
         </li>
+      </ul>
+    </div>
+  </section>
+  <section class="demo" id="demo" aria-labelledby="demo-title">
+    <div class="wrap">
+      <h2 id="demo-title" class="sr">Sample workflow demo</h2>
+      <div class="demo-tabs" role="group" aria-label="Choose a sample workflow">
+        <button class="tab" type="button" data-scen="leads" aria-pressed="true">New wholesale lead<small>Sales</small></button>
+        <button class="tab" type="button" data-scen="briefing" aria-pressed="false">Morning briefing<small>Store operations</small></button>
+        <button class="tab" type="button" data-scen="catering" aria-pressed="false">Catering request<small>Inbox</small></button>
+      </div>
+      <div class="window">
+        <div class="chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url" id="demo-url">harborcoffee.orchestrata.io</span></div>
+        <div class="app">
+          <div class="side" aria-hidden="true">
+            <div class="ws"><svg viewBox="0 0 80 80" focusable="false"><circle cx="40" cy="40" r="32" fill="none" stroke="currentColor" stroke-width="6"/><rect x="18" y="22" width="38" height="6" fill="currentColor"/><rect x="18" y="37" width="28" height="6" fill="currentColor"/><rect x="18" y="52" width="34" height="6" fill="currentColor"/></svg>Harbor Coffee Co.</div>
+            <span class="item on">My work <em>4</em></span>
+            <span class="item">Team queue</span>
+            <span class="item">Calendar</span>
+            <span class="item">Reports</span>
+            <span class="label">Agent teams</span>
+            <span class="item" data-side="leads">Wholesale leads</span>
+            <span class="item" data-side="briefing">Store briefings</span>
+            <span class="item" data-side="catering">Catering</span>
+          </div>
+          <div class="stage" id="stage"></div>
+        </div>
+        <div class="stepper">
+          <div class="steps" id="steps" role="group" aria-label="Workflow steps"></div>
+          <p class="caption" id="caption" aria-live="polite"></p>
+          <div class="nav-step">
+            <button class="btn btn-ghost" type="button" id="prev">Back</button>
+            <button class="btn btn-gold" type="button" id="next">Next step</button>
+          </div>
+        </div>
+      </div>
+      <p class="demo-note">Sample workflows for a fictional coffee company. Names, businesses and figures are illustrative.</p>
+    </div>
+  </section>
+
+  <section class="facts" aria-labelledby="facts-title">
+    <h2 id="facts-title" class="sr">At a glance</h2>
+    <div class="wrap">
+      <ul>
+        <li class="fact"><strong>0</strong><span>systems you have to replace</span></li>
+        <li class="fact"><strong>1</strong><span>use case to start, proven before we expand</span></li>
+        <li class="fact"><strong>100%</strong><span>of decisions made by your people</span></li>
+        <li class="fact"><strong>14</strong><span>years of enterprise software sales behind every launch</span></li>
       </ul>
     </div>
   </section>
@@ -288,6 +337,61 @@
     </div>
   </section>
 
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Selected work</p>
+        <h2 id="work-title">What we’re building now.</h2>
+        <p>We’re Advertiz.ai’s sales and implementation partner, and we build our own products, so we know what it takes to ship one.</p>
+      </div>
+      <ul class="works">
+        <li class="work">
+          <div class="work-art">
+            <div class="team" role="img" aria-label="Illustration of an agent team: a research agent, a drafting agent and a review agent, then a person approves">
+              <div class="agent" aria-hidden="true"><i>1</i><div><b>Research agent</b><span>Finds the leads and the facts</span></div></div>
+              <div class="link-line" aria-hidden="true"></div>
+              <div class="agent" aria-hidden="true"><i>2</i><div><b>Drafting agent</b><span>Writes the pitch, post or ad</span></div></div>
+              <div class="link-line" aria-hidden="true"></div>
+              <div class="agent" aria-hidden="true"><i>3</i><div><b>Review agent</b><span>Checks brand, facts and tone</span></div></div>
+              <div class="link-line" aria-hidden="true"></div>
+              <div class="agent human" aria-hidden="true"><i>✓</i><div><b>A person approves</b><span>Nothing goes out without a yes</span></div></div>
+            </div>
+          </div>
+          <div class="work-body">
+            <h3>Advertiz.ai</h3>
+            <p class="work-kind">Partner<span class="sr">.</span> <span class="status">Sales and implementation partner</span></p>
+            <p class="sub">One platform to run a small business</p>
+            <p class="desc">We run Advertiz.ai’s sales and partnerships and help shape the product as it becomes one platform for small businesses: messages, bookings, reviews, social posts, store analytics and, soon, payments. We also set it up for the businesses we bring on.</p>
+            <ul class="did" aria-label="What we do">
+              <li>Sales and partnerships</li><li>Product and design</li><li>Agent design</li><li>Customer setup</li>
+            </ul>
+            <a class="ext" href="https://www.advertiz.ai" target="_blank" rel="noopener">Visit advertiz.ai<span class="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li class="work">
+          <div class="work-art">
+            <div class="spot" role="img" aria-label="Illustration of a FlightLine spotter card for an Airbus A321neo, spotted at LAX">
+              <div class="spot-top" aria-hidden="true"><span>FLIGHT TRADER</span><span>No. 042</span></div>
+              <div class="spot-pic" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><path fill="currentColor" d="M32 4c2 0 3 2 3 5v15l22 12v5l-22-6v13l7 5v4l-10-3-10 3v-4l7-5V35L7 41v-5l22-12V9c0-3 1-5 3-5z"/></svg></div>
+              <div class="spot-name" aria-hidden="true">Airbus A321neo</div>
+              <dl class="spot-rows" aria-hidden="true"><dt>Spotted</dt><dd>LAX</dd><dt>Type</dt><dd>Narrowbody</dd><dt>Livery</dt><dd>Identified by AI</dd></dl>
+            </div>
+          </div>
+          <div class="work-body">
+            <h3>FlightLine</h3>
+            <p class="work-kind">Our own product<span class="sr">.</span> <span class="status">Coming soon to the App Store</span></p>
+            <p class="sub">The plane-spotting app and community, for iPhone</p>
+            <p class="desc">Spotters take a photo and FlightLine’s built-in AI identifies the aircraft type and airline livery. Every spot becomes a collectible card, and a flight map shows what’s in the air nearby.</p>
+            <ul class="did" aria-label="What we did">
+              <li>Product design</li><li>iPhone app</li><li>AI image recognition</li><li>Cloud backend and sign-in</li>
+            </ul>
+            <a class="ext" href="https://getflightline.app" target="_blank" rel="noopener">Visit getflightline.app<span class="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <section class="section tight" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
       <div class="sec-head">
@@ -334,6 +438,6 @@
   </div>
 </footer>
 
-<script src="/assets/site.js?v=2"></script>
+<script src="/assets/site.js?v=3"></script>
 </body>
 </html>
