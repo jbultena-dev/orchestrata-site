@@ -6,7 +6,8 @@ Plain HTML and CSS, no build step. Edit the files and push to `main`; Pages rede
 
 | Path | Page |
 |---|---|
-| `index.html` | Home, built for small shops: hero with the $99.99 store assistant price, app grid, with/without comparison, sample home screen, industries, pricing, setup steps, FAQ, organizations band, inquiry form, accessibility statement |
+| `index.html` | Home, in the Advertiz.ai design (plum and peach, the florist photo from Delor's preview, hot-linked from advertiz.ai): hero, the connected wheel with today vs. with, six featured apps by the hat the owner wears, sample home screen, all 24 apps with category filters, trust, industries, pricing, setup, partners band, FAQ, organizations band, inquiry form, accessibility statement |
+| `partners/index.html` | Partner program: why now (sourced stats), three partner types, how it works, partner FAQ, partner request form (`kind=partner`). `/partners/?ptype=processor#apply` preselects the partner type |
 | `small-business/index.html` | Apps page: each Advertiz.ai app in detail (`#messages`, `#bookings`, `#reviews`, `#social`, `#store`, `#payments`), setup steps, owner FAQ |
 | `organizations/index.html` | AI consulting and agent builds, the sample agent-team demo, workflow automation with UserTasks, staff augmentation, selected work (Advertiz.ai, FlightLine), FAQ |
 | `assets/site.css` | Styles shared by every page |
@@ -25,7 +26,7 @@ It works without JavaScript too: the browser posts the form and the function red
 
 To set it up in a Supabase project:
 
-1. Run the files in `supabase/migrations/` in order (the second adds the small business path; the third adds partner and support kinds, which the function accepts but these pages don't use yet).
+1. Run the files in `supabase/migrations/` in order (the second adds the small business path, the third adds partner and support requests; the Partners page uses the partner kind).
 2. Deploy `supabase/functions/orchestrata-inquiry` with JWT verification off (it's a public form).
 3. Optional: set the secret `INQUIRY_SALT` to a long random string (without it, the project's service role key salts the IP hashes).
 4. Optional email for each new inquiry: set `RESEND_API_KEY`, `INQUIRY_NOTIFY_TO` (comma-separated addresses) and `INQUIRY_FROM` (an address on a domain verified in Resend). Replies go straight to the person who wrote in.
