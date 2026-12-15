@@ -190,81 +190,59 @@
   window.matchMedia("(min-width: 861px)").addEventListener("change", function(m){ if (m.matches) setMenu(false); });
 
 
-  // Inquiry forms (home page and /support/). Without JavaScript each is a plain form post; with
-  // it, the form checks answers first, shows only the questions for the path chosen, and sends
-  // without leaving the page. The support form has a fixed path (a hidden "kind" input).
+  // Inquiry form. Without JavaScript it is a plain form post; with it, it checks answers
+  // first, shows only the questions for the path chosen, and sends without leaving the page.
   (function(){
     var form = document.getElementById("inquiry-form");
     if (!form || !window.fetch || !window.FormData) return;
     var note = document.getElementById("inquiry-note"), sent = document.getElementById("inquiry-sent");
     var summary = document.getElementById("inquiry-errors"), list = document.getElementById("inquiry-errors-list"), sumTitle = document.getElementById("inquiry-errors-title");
     var statusEl = document.getElementById("inquiry-status"), submit = document.getElementById("inquiry-submit");
-    var submitLabel = submit.textContent, noun = form.getAttribute("data-noun") || "inquiry";
-    var groups = {};
-    Array.prototype.forEach.call(form.querySelectorAll("fieldset.group[data-path]"), function(g){ groups[g.getAttribute("data-path")] = g; });
+    var groups = { smb: document.getElementById("g-smb"), hire: document.getElementById("g-hire"), work: document.getElementById("g-work") };
     var interestsSet = document.getElementById("f-interests");
-    var interestLabels = interestsSet ? Array.prototype.slice.call(interestsSet.querySelectorAll("[data-kinds]")) : [];
-    var fixedKind = form.querySelector('input[type="hidden"][name="kind"]');
+    var interestLabels = Array.prototype.slice.call(interestsSet.querySelectorAll("[data-kinds]"));
     var tried = false, busy = false;
     document.getElementById("f-started").value = String(Date.now());
 
     var EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[A-Za-z]{2,}$/;
     var PHONE = /^[+()0-9.\-\s]{7,30}(?:\s*(?:x|ext\.?)\s*\d{1,6})?$/i;
-    function kind(){
-      if (fixedKind) return fixedKind.value;
-      var k = form.querySelector('input[name="kind"]:checked'); return k ? k.value : "";
-    }
-    function checked(name){ return !!form.querySelector('input[name="' + name + '"]:checked'); }
+    function kind(){ var k = form.querySelector('input[name="kind"]:checked'); return k ? k.value : ""; }
     function validUrl(v){
       try { var u = new URL(/^https?:\/\//i.test(v) ? v : "https://" + v); return (u.protocol === "https:" || u.protocol === "http:") && u.hostname.indexOf(".") > 0; }
       catch (err){ return false; }
     }
 
-    // In page order, so the error summary lists problems top to bottom. Checks for fields that
-    // aren't on this page are dropped.
+    // In page order, so the error summary lists problems top to bottom.
     var checks = [
       { id:"f-kind", focus:"f-kind-smb", field:"kind", test:function(){ return kind() ? "" : "Choose what brings you here"; } },
-      { id:"f-support-business", when:"support", field:"support_business", test:function(v){ return v ? "" : "Enter your business name"; } },
       { id:"f-interests", when:"any", field:"interests", focusFirst:true, test:function(){
-          if (checked("interests")) return "";
-          return { smb:"Choose at least one app or a custom build", partner:"Choose how you want to work with us",
-                   hire:"Choose at least one service", work:"Choose AI consulting, staff augmentation or both",
-                   support:"Choose what your question is about" }[kind()];
+          if (form.querySelector('input[name="interests"]:checked')) return "";
+          return { smb:"Choose at least one product", hire:"Choose at least one service", work:"Choose AI consulting, staff augmentation or both" }[kind()];
         } },
-      { id:"f-support-urgency", when:"support", field:"urgency", focusFirst:true, test:function(){ return checked("urgency") ? "" : "Choose how urgent this is"; } },
-      { id:"f-support-details", when:"support", field:"support_details", test:function(v){ return v ? "" : "Tell us what’s happening"; } },
       { id:"f-biz-name", when:"smb", field:"business_name", test:function(v){ return v ? "" : "Enter your business name"; } },
-      { id:"f-partner-company", when:"partner", field:"partner_company", test:function(v){ return v ? "" : "Enter your company name"; } },
-      { id:"f-partner-type", when:"partner", field:"partner_type", test:function(v){ return v ? "" : "Choose your type of company"; } },
       { id:"f-organization", when:"hire", field:"organization", test:function(v){ return v ? "" : "Enter your organization’s name"; } },
       { id:"f-skills", when:"work", field:"skills", test:function(v){ return v ? "" : "Tell us your role and core skills"; } },
       { id:"f-profile", when:"work", field:"profile_url", test:function(v){ return !v || validUrl(v) ? "" : "Enter a web address like linkedin.com/in/yourname, or leave it blank"; } },
       { id:"f-name", field:"name", test:function(v){ return v ? "" : "Enter your name"; } },
       { id:"f-email", field:"email", test:function(v){ return !v ? "Enter your email address" : EMAIL.test(v) ? "" : "Enter an email address like name@example.com"; } },
       { id:"f-phone", field:"phone", test:function(v){ return !v || (PHONE.test(v) && v.replace(/\D/g, "").length >= 7) ? "" : "Enter a phone number like (310) 555-0100, or leave it blank"; } }
-    ].filter(function(c){ return document.getElementById(c.id); });
-
-    // Fields required only on one path (the support form's fields are always required).
-    var requiredOn = { "f-biz-name":"smb", "f-partner-company":"partner", "f-partner-type":"partner", "f-organization":"hire", "f-skills":"work" };
+    ];
 
     function showPath(){
       var k = kind();
       Object.keys(groups).forEach(function(key){ groups[key].hidden = key !== k; groups[key].disabled = key !== k; });
-      if (interestsSet){
-        // Interests: only the options that fit the path, and none until a path is chosen.
-        interestsSet.hidden = !k;
-        interestLabels.forEach(function(l){
-          var fits = (" " + l.getAttribute("data-kinds") + " ").indexOf(" " + k + " ") >= 0;
-          l.hidden = !fits;
-          var box = l.querySelector("input");
-          box.disabled = !fits;
-          if (!fits) box.checked = false;
-        });
-      }
-      Object.keys(requiredOn).forEach(function(id){
-        var el = document.getElementById(id);
-        if (el) el.required = requiredOn[id] === k;
+      // Interests: only the options that fit the path, and none until a path is chosen.
+      interestsSet.hidden = !k;
+      interestLabels.forEach(function(l){
+        var fits = (" " + l.getAttribute("data-kinds") + " ").indexOf(" " + k + " ") >= 0;
+        l.hidden = !fits;
+        var box = l.querySelector("input");
+        box.disabled = !fits;
+        if (!fits) box.checked = false;
       });
+      document.getElementById("f-biz-name").required = k === "smb";
+      document.getElementById("f-organization").required = k === "hire";
+      document.getElementById("f-skills").required = k === "work";
     }
 
     function setError(c, msg){
@@ -300,7 +278,7 @@
     }
 
     function setStatus(msg, bad){ statusEl.textContent = msg; statusEl.classList.toggle("bad", !!bad); }
-    function idle(){ busy = false; submit.removeAttribute("aria-disabled"); submit.textContent = submitLabel; }
+    function idle(){ busy = false; submit.removeAttribute("aria-disabled"); submit.textContent = "Send inquiry"; }
 
     list.addEventListener("click", function(e){
       var a = e.target.closest("a");
@@ -328,13 +306,13 @@
       body.interests = fd.getAll("interests");
 
       busy = true; submit.setAttribute("aria-disabled", "true"); submit.textContent = "Sending…";
-      setStatus("Sending your " + noun + "…", false);
+      setStatus("Sending your inquiry…", false);
       fetch(form.action, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) })
         .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { status:r.status, body:j }; }); })
         .then(function(res){
           if (res.status === 200 && res.body.ok){
-            document.getElementById("inquiry-sent-msg").textContent = "A person on our team reads every " + noun + " and will reply to " + body.email + ".";
-            form.hidden = true; if (note) note.hidden = true;
+            document.getElementById("inquiry-sent-msg").textContent = "We read every inquiry and will reply to " + body.email + ".";
+            form.hidden = true; note.hidden = true;
             sent.classList.add("show"); sent.focus();
             return;
           }
@@ -348,20 +326,20 @@
             });
             if (fromServer.length){ showSummary(fromServer, true); return; }
           }
-          setStatus(res.status === 429 ? "Too many tries from this connection. Please wait an hour and try again." : "Your " + noun + " didn’t send. Please try again in a few minutes.", true);
+          setStatus(res.status === 429 ? "Too many tries from this connection. Please wait an hour and try again." : "Your inquiry didn’t send. Please try again in a few minutes.", true);
         }, function(){
           idle();
-          setStatus("Your " + noun + " didn’t send. Check your connection and try again.", true);
+          setStatus("Your inquiry didn’t send. Check your connection and try again.", true);
         });
     });
 
-    // Links say which path to open. From another page: /?for=small-business&type=restaurant#contact
-    // or /support/?want=bookings. On this page: <a href="#contact" data-for="partner" data-want="refer">.
-    var kinds = { "small-business":"f-kind-smb", "partner":"f-kind-partner", "organization":"f-kind-hire", "work":"f-kind-work" };
+    // Links say which path to open. From another page: /?for=small-business&type=restaurant#contact.
+    // On this page: <a href="#contact" data-for="small-business" data-type="restaurant" data-want="store">.
+    var kinds = { "small-business":"f-kind-smb", "organization":"f-kind-hire", "work":"f-kind-work" };
     var bizType = document.getElementById("f-biz-type");
     function preselect(forVal, typeVal, wantVal, force){
-      var id = kinds[forVal], radio = id && document.getElementById(id);
-      if (radio && (force || !kind())) radio.checked = true;
+      var id = kinds[forVal];
+      if (id && (force || !kind())) document.getElementById(id).checked = true;
       if (bizType && typeVal && /^[a-z_]+$/.test(typeVal) && bizType.querySelector('option[value="' + typeVal + '"]') && (force || !bizType.value)) bizType.value = typeVal;
       showPath();
       if (wantVal && /^[a-z]+$/.test(wantVal)){

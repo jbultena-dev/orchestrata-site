@@ -579,27 +579,3 @@ footer a.plain{color:var(--muted); text-underline-offset:3px}
 
 /* Apps page: price on the store assistant */
 .case .case-price{font-size:15px; font-weight:700; color:var(--gold-ink)}
-
-/* Build-and-support site (December 2026) */
-.choices-4{grid-template-columns:repeat(2, minmax(0,1fr))}
-@media (max-width:560px){ .choices-4{grid-template-columns:minmax(0,1fr)} }
-.apps-2{grid-template-columns:repeat(2, minmax(0,1fr))}
-@media (max-width:600px){ .apps-2{grid-template-columns:minmax(0,1fr)} }
-.hero-price a{color:var(--fg); font-weight:600; text-underline-offset:4px; text-decoration-color:var(--gold); text-decoration-thickness:2px}
-.hero-price a:hover{color:var(--gold-ink)}
-.more-line{margin-top:28px}
-.builds-foot{margin-top:24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 24px}
-.builds-foot p{color:var(--muted); font-size:15.5px; max-width:60ch; min-width:0}
-.partner-gets{margin-top:24px; border:1px solid var(--gold); border-radius:18px; padding:22px 24px; background:var(--bg-raised); display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px}
-.partner-gets .start{font-size:12.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-ink)}
-.partner-gets ul{list-style:none; display:flex; flex-wrap:wrap; gap:8px; flex:1 1 320px; min-width:0}
-.partner-gets ul li{font-size:14px; border:1px solid var(--line); border-radius:999px; padding:4px 12px; background:var(--panel)}
-
-/* Support page */
-.help-cols{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; list-style:none}
-.help-col{border:1px solid var(--line); border-radius:18px; padding:24px; background:var(--panel); display:flex; flex-direction:column; gap:10px; min-width:0}
-.help-col h3{font-family:var(--font-display); font-weight:500; font-size:22px; line-height:1.15}
-.help-col p, .help-col li{color:var(--muted); font-size:15.5px}
-.help-col ul{display:grid; gap:6px; padding-left:20px}
-@media (max-width:900px){ .help-cols{grid-template-columns:minmax(0,1fr)} }
-.support-form .contact h2{max-width:18ch}
