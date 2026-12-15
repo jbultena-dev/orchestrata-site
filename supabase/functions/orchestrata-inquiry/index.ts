@@ -1,15 +1,17 @@
 // orchestrata-inquiry: the inquiry form on orchestrata.io.
 //
 // Request  POST from the website, JSON or a plain form post:
-//          { kind: "smb" | "hire" | "work", interests: [...], name, email, phone?,
+//          { kind: "smb" | "hire" | "work" | "partner" | "support", interests: [...], name, email, phone?,
 //            business_name, business_type?, business_needs?             (kind "smb")
+//            partner_company, partner_type, clients_served?, partner_notes?  (kind "partner")
+//            support_business, urgency, support_details                (kind "support", from /support/)
 //            organization, org_type?, needs?, timeline?              (kind "hire")
 //            skills, profile_url?, availability?, location?          (kind "work")
 //            message?, website (honeypot, must be empty), started_at (ms) }
 // Response JSON callers: 200 { ok: true } · 400 { error: "invalid", fields: [...] }
 //                        429 { error: "rate_limited" } · 503 { error: "unavailable" }
-//          Plain form posts: 303 back to the homepage, ?inquiry=sent#inquiry-sent or
-//          ?inquiry=<error>#inquiry-failed
+//          Plain form posts: 303 back to the homepage (support requests: /support/),
+//          ?inquiry=sent#inquiry-sent or ?inquiry=<error>#inquiry-failed
 //
 // Public (no user account), so deploy with --no-verify-jwt. Abuse limits: honeypot and
 // fill-time check, at most 5 attempts per IP per hour and 100 overall, by salted IP hash.
@@ -66,6 +68,7 @@ Deno.serve(async (req) => {
   const contentType = req.headers.get("Content-Type") ?? "";
   const isForm = contentType.includes("application/x-www-form-urlencoded");
   let fields: Record<string, unknown>;
+  let backPath = "/";
   try {
     const raw = await req.text();
     if (raw.length > 16_384) return reply({ error: "invalid" }, 400);
@@ -77,6 +80,7 @@ Deno.serve(async (req) => {
       fields = JSON.parse(raw);
     }
     if (typeof fields !== "object" || fields === null || Array.isArray(fields)) throw new Error("not an object");
+    if (fields.kind === "support") backPath = "/support/";
   } catch {
     return reply({ error: "invalid" }, 400);
   }
@@ -103,7 +107,8 @@ Deno.serve(async (req) => {
   const q = verdict.inquiry;
   const { data, error } = await supabase.from("orchestrata_inquiries").insert({
     kind: q.kind, interests: q.interests, name: q.name, email: q.email, phone: q.phone,
-    organization: q.organization, org_type: q.orgType, business_type: q.businessType, needs: q.needs, timeline: q.timeline,
+    organization: q.organization, org_type: q.orgType, business_type: q.businessType, partner_type: q.partnerType,
+    clients_served: q.clientsServed, urgency: q.urgency, needs: q.needs, timeline: q.timeline,
     skills: q.skills, profile_url: q.profileUrl, availability: q.availability, location: q.location,
     message: q.message,
   }).select("id").single();
@@ -122,7 +127,7 @@ Deno.serve(async (req) => {
   /** JSON for scripts; a redirect back to the page for plain (no-JavaScript) form posts. */
   function reply(payload: { ok?: boolean; error?: string; fields?: string[] }, status: number): Response {
     if (!isForm) return json(payload, status, cors);
-    const target = new URL(SITE + "/");
+    const target = new URL(SITE + backPath);
     target.searchParams.set("inquiry", payload.ok ? "sent" : (payload.error ?? "unavailable"));
     // The page shows the matching message with CSS :target, so it works without JavaScript too.
     target.hash = payload.ok ? "inquiry-sent" : "inquiry-failed";
