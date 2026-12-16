@@ -4,13 +4,13 @@
 //          { kind: "smb" | "hire" | "work" | "partner" | "support", interests: [...], name, email, phone?,
 //            business_name, business_type?, business_needs?             (kind "smb")
 //            partner_company, partner_type, clients_served?, partner_notes?  (kind "partner")
-//            support_business, urgency, support_details                (kind "support", from /support/)
+//            support_business, urgency, support_details                (kind "support")
 //            organization, org_type?, needs?, timeline?              (kind "hire")
 //            skills, profile_url?, availability?, location?          (kind "work")
 //            message?, website (honeypot, must be empty), started_at (ms) }
 // Response JSON callers: 200 { ok: true } · 400 { error: "invalid", fields: [...] }
 //                        429 { error: "rate_limited" } · 503 { error: "unavailable" }
-//          Plain form posts: 303 back to the homepage (support requests: /support/),
+//          Plain form posts: 303 back to the homepage (partner requests: /partners/),
 //          ?inquiry=sent#inquiry-sent or ?inquiry=<error>#inquiry-failed
 //
 // Public (no user account), so deploy with --no-verify-jwt. Abuse limits: honeypot and
@@ -80,7 +80,7 @@ Deno.serve(async (req) => {
       fields = JSON.parse(raw);
     }
     if (typeof fields !== "object" || fields === null || Array.isArray(fields)) throw new Error("not an object");
-    if (fields.kind === "support") backPath = "/support/";
+    if (fields.kind === "partner") backPath = "/partners/";
   } catch {
     return reply({ error: "invalid" }, 400);
   }

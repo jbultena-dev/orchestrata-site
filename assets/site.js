@@ -227,7 +227,7 @@
       { id:"f-support-business", when:"support", field:"support_business", test:function(v){ return v ? "" : "Enter your business name"; } },
       { id:"f-interests", when:"any", field:"interests", focusFirst:true, test:function(){
           if (checked("interests")) return "";
-          return { smb:"Choose at least one product", partner:"Choose how you want to work with us",
+          return { smb:"Choose at least one service", partner:"Choose how you want to work with us",
                    hire:"Choose at least one service", work:"Choose AI consulting, staff augmentation or both",
                    support:"Choose what your question is about" }[kind()];
         } },

@@ -40,11 +40,12 @@ export type Verdict =
 export const MIN_FILL_MS = 3_000;
 
 /**
- * What each path can ask about. Small businesses pick the Advertiz.ai apps to set up or a
- * custom build; partners pick how they want to work; support requests pick the app or area.
+ * What each path can ask about. Small businesses pick a service (automation, monthly spend,
+ * AI search, setup and support; older forms sent Advertiz.ai apps or a custom build); partners
+ * pick how they want to work; support requests pick the app or area.
  */
 const INTERESTS: Record<Kind, string[]> = {
-  smb: ["messages", "bookings", "reviews", "social", "store", "payments", "custom"],
+  smb: ["automate", "spend", "search", "support", "messages", "bookings", "reviews", "social", "store", "payments", "custom"],
   hire: ["consulting", "custom", "workflows", "staffing"],
   work: ["consulting", "staffing"],
   partner: ["refer", "resell", "implement"],
@@ -200,6 +201,7 @@ const LABELS: Record<string, Record<string, string>> = {
     messages: "Messages", bookings: "Bookings", reviews: "Reviews", social: "Social posts", store: "Store assistant", payments: "Payments",
     custom: "Custom build on Advertiz.ai", refer: "Refer clients", resell: "Resell", implement: "Set up and support clients",
     account: "Account or billing",
+    automate: "Automate a process", spend: "Cut monthly spend", search: "Get found in AI search", support: "Setup, training and support",
   },
   partner_type: { processor: "Payment processing or merchant services", consultant: "Consultant or agency", it_msp: "IT or managed services", other: "Other" },
   clients_served: { "1_10": "1 to 10", "11_50": "11 to 50", "51_200": "51 to 200", "200_plus": "More than 200" },
